@@ -53,6 +53,7 @@ function weightClass(weight: SemiTypographyWeight | undefined, strong: boolean |
 
 function typographyClass(props: TypographyTextProps, defaults: { size: string; tone?: string }): string {
   return cx(
+    "self-start",
     defaults.size,
     toneClasses[props.type ?? "primary"] ?? defaults.tone,
     weightClass(props.weight, props.strong),
