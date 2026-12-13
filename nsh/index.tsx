@@ -17,3 +17,4 @@ export { Toast, Toaster, type SemiToastOptions, type SemiToastType, type Toaster
 export { Drawer, Modal, Popover, Tooltip, type DrawerProps, type ModalProps } from "./components/Overlay";
 export { Steps, type SemiStepStatus, type StepItem, type StepsProps } from "./components/Steps";
 export { Typography, TypographyParagraph, TypographyText, TypographyTitle, type SemiTypographySize, type SemiTypographyType, type SemiTypographyWeight, type TypographyParagraphProps, type TypographyTextProps, type TypographyTitleProps } from "./components/Typography";
+export { Tree, type TreeProps } from "./components/Tree";

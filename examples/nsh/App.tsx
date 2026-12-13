@@ -40,6 +40,7 @@ import {
   TimeField,
   Toast,
   Toaster,
+  Tree,
   Tooltip,
   Typography,
   type DatePickerValue,
@@ -78,6 +79,8 @@ function App() {
   const tab = signal("overview");
   const page = signal(2);
   const step = signal(0);
+  const treeExpanded = signal(["components"]);
+  const treeSelected = signal<string | null>("input");
   const open = signal(false);
   const modal = signal(false);
   const drawer = signal(false);
@@ -183,6 +186,25 @@ function App() {
           onChange={({ index }) => step.set(index)}
         />
         <Text class="text-xs text-muted-foreground">Current step: {step() + 1}</Text>
+
+        <Tree
+          accessibilityLabel="Component tree"
+          items={[
+            { id: "components", label: "Components", children: [
+              { id: "input", label: "Input" },
+              { id: "button", label: "Button" },
+            ] },
+            { id: "navigation", label: "Navigation", children: [
+              { id: "steps", label: "Steps" },
+            ] },
+          ]}
+          expanded={treeExpanded()}
+          selected={treeSelected()}
+          onExpandedChange={({ expanded }) => treeExpanded.set(expanded)}
+          onSelectedChange={({ selected }) => treeSelected.set(selected)}
+        />
+        <Text class="text-xs text-muted-foreground">Tree selection: {treeSelected()}</Text>
+
 
       </Section>
 

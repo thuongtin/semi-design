@@ -70,6 +70,15 @@ test("steps and breadcrumb expose navigation semantics", async () => {
   await app.waitFor("Current step: 3");
 });
 
+test("the tree expands and selects controlled items", async () => {
+  const app = await openDemo();
+  await app.waitFor("Tree selection: input");
+  await app.press("role:treeitem[Navigation]");
+  await app.waitFor("Tree selection: navigation");
+  await app.press("role:treeitem[Components]");
+  await app.waitUntil(() => !app.shows("role:treeitem[Input]"));
+});
+
 test("inputs, progress and collapse expose native behavior", async () => {
   const app = await openDemo();
   await app.type("label:Project name", " for NSH");
