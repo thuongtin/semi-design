@@ -80,7 +80,7 @@ export function Steps(props: StepsProps) {
         role="button"
         accessibilityLabel={item.title}
         accessibilityState={{ current: status === "process" ? "step" : undefined }}
-        class="rounded-(--radius)"
+        class="rounded-(--radius) focus-visible:ring-2 focus-visible:ring-ring"
         onPress={() => own.onChange?.({ index, item })}
       >
         {content}
@@ -133,7 +133,9 @@ export function Steps(props: StepsProps) {
       class={cx(direction() === "horizontal" ? "w-full flex-row items-start" : "flex-col", props.class)}
       style={props.style}
     >
-      {(own.items ?? []).map((item, index) => direction() === "horizontal" ? horizontal(item, index) : vertical(item, index))}
+      <Each of={own.items ?? []} key="index">
+        {(item, index) => direction() === "horizontal" ? horizontal(item(), index()) : vertical(item(), index())}
+      </Each>
     </View>
   );
 }

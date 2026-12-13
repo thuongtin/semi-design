@@ -23,7 +23,7 @@ export function Link(props: LinkProps) {
     <BaseLink
       {...rest}
       class={cx(
-        "self-start text-primary transition-colors duration-150 hover:text-primary/80 active:text-primary/70 disabled:opacity-50",
+        "self-start rounded-sm text-primary transition-colors duration-150 hover:text-primary/80 focus-visible:ring-2 focus-visible:ring-ring active:text-primary/70 disabled:opacity-50",
         own.underline !== false && "underline",
         props.class,
       )}
@@ -72,7 +72,7 @@ export function Breadcrumb(props: BreadcrumbProps) {
       <BaseLink
         href={route.href}
         onPress={route.onPress}
-        class="self-start text-sm text-muted-foreground transition-colors hover:text-foreground"
+        class="self-start rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Text class="text-inherit">{label}</Text>
       </BaseLink>
