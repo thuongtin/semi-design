@@ -212,6 +212,19 @@ test("the date picker chooses and clears a date", async () => {
   await app.waitUntil(() => app.texts().includes("Pick a date"));
 });
 
+test("the date picker clear button stays inside its trigger", async () => {
+  const app = await openDemo();
+  await app.press("role:combobox[Due date]");
+  await app.press("label:2026-10-30");
+  await app.waitUntil(() => app.texts().includes("2026-10-30"));
+  const trigger = app.layout("role:combobox[Due date]");
+  const clear = app.layout("role:button[Clear date]");
+  expect(trigger).not.toBeNull();
+  expect(clear).not.toBeNull();
+  expect(clear!.x).toBeGreaterThanOrEqual(trigger!.x);
+  expect(clear!.x + clear!.width).toBeLessThanOrEqual(trigger!.x + trigger!.width);
+});
+
 test("the time field edits segments", async () => {
   const app = await openDemo();
   await app.type("label:Meeting time", "1430");

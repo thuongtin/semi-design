@@ -133,7 +133,7 @@ export function DatePicker(props: DatePickerProps) {
   return (
     <BaseDatePicker
       {...rest}
-      class={cx("relative", props.class)}
+      class={cx("relative self-start", props.class)}
       popupClass="rounded-(--radius-medium) border border-border bg-popover p-2 text-popover-foreground shadow-lg"
       popupStartingClass="opacity-0 scale-95"
       popupEndingClass="opacity-0 scale-95"
