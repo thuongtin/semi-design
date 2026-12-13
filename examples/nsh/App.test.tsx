@@ -54,6 +54,14 @@ test("the autocomplete keeps free text after the popup closes", async () => {
   expect(app.shows("role:option[Modal]")).toBe(true);
 });
 
+test("the autocomplete popup closes while its anchor scrolls", async () => {
+  const app = await openDemo();
+  await app.type("role:combobox[Component search]", "ta");
+  await app.waitFor("role:option[Table]");
+  await app.scroll("id:demo-root", 500);
+  await app.waitUntil(() => !app.shows("role:option[Table]"));
+});
+
 test("the select popup chooses an item", async () => {
   const app = await openDemo();
   await app.waitFor("role:combobox[Framework]");

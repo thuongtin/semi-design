@@ -76,6 +76,7 @@ function App() {
   const switched = signal(true);
   const selected = signal<string | null>("semi");
   const auto = signal<string | null>(null);
+  const autoOpen = signal(false);
   const seats = signal<number | null>(2);
   const due = signal<DatePickerValue>(null);
   const meeting = signal<string | null>("09:00");
@@ -109,7 +110,7 @@ function App() {
 
   return (
     <View style={{ flex: 1 }} class="bg-background">
-      <Scroll testID="demo-root" class="flex-1 bg-background" contentClass="gap-8 p-6 pb-12">
+      <Scroll testID="demo-root" class="flex-1 bg-background" contentClass="gap-8 p-6 pb-12" onScroll={() => autoOpen.set(false)}>
       <View class="gap-2">
         <Text class="text-2xl font-bold text-foreground">Semi Design for NSH</Text>
         <Text class="text-sm text-muted-foreground">A styled component library built on nsh/base behavior.</Text>
@@ -137,6 +138,8 @@ function App() {
             data={["Input", "Table", "Modal"]}
             value={auto()}
             onChange={({ value }) => auto.set(value)}
+            open={autoOpen()}
+            onOpenChange={({ open }) => autoOpen.set(open)}
             placeholder="Type a component"
             cleanable
           />
