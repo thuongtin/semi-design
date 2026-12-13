@@ -3,6 +3,7 @@ import { Application, Window } from "nsh/desktop";
 import {
   Avatar,
   Badge,
+  Breadcrumb,
   Banner,
   Button,
   Card,
@@ -30,6 +31,7 @@ import {
   RadioGroup,
   Select,
   Slider,
+  Steps,
   Switch,
   Tab,
   Tabs,
@@ -74,6 +76,7 @@ function App() {
   const slider = signal(40);
   const tab = signal("overview");
   const page = signal(2);
+  const step = signal(0);
   const open = signal(false);
   const modal = signal(false);
   const drawer = signal(false);
@@ -157,6 +160,25 @@ function App() {
         <Text class="text-sm text-muted-foreground">Current tab: {tab()}</Text>
         <Pagination page={page()} totalPages={8} onChange={({ page: next }) => page.set(next)} accessibilityLabel="Demo pages" />
         <Link href="https://github.com/thuongtin/semi-design">Semi Design repository</Link>
+
+        <Breadcrumb
+          routes={[
+            { name: "Home", href: "https://semi.design" },
+            { name: "Components", href: "https://semi.design/components" },
+            { name: "Semi Design" },
+          ]}
+        />
+        <Steps
+          items={[
+            { title: "Create", description: "Project" },
+            { title: "Validate", description: "Schema" },
+            { title: "Publish", description: "Library" },
+          ]}
+          current={step()}
+          onChange={({ index }) => step.set(index)}
+        />
+        <Text class="text-xs text-muted-foreground">Current step: {step() + 1}</Text>
+
       </Section>
 
       <Section title="Disclosure and overlays">

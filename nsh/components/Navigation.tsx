@@ -1,4 +1,4 @@
-import { split, Text } from "nsh";
+import { split, Text, View, type JSX } from "nsh";
 import {
   Link as BaseLink,
   Pagination as BasePagination,
@@ -9,6 +9,7 @@ import {
   type TabProps as BaseTabProps,
   type TabsProps as BaseTabsProps,
 } from "nsh/base";
+import { Icon } from "../icons";
 import { cx } from "../utils";
 
 export interface LinkProps extends BaseLinkProps {
@@ -29,6 +30,64 @@ export function Link(props: LinkProps) {
     >
       {typeof props.children === "string" ? <Text class="text-inherit">{props.children}</Text> : props.children}
     </BaseLink>
+  );
+}
+
+
+export interface BreadcrumbRoute {
+  name: string;
+  href?: string;
+  onPress?: () => void;
+}
+
+export interface BreadcrumbProps {
+  routes: (string | BreadcrumbRoute)[];
+  activeIndex?: number;
+  separator?: JSX.Element;
+  class?: string;
+  accessibilityLabel?: string;
+}
+
+function routeName(route: string | BreadcrumbRoute): string {
+  return typeof route === "string" ? route : route.name;
+}
+
+/** Semi's breadcrumb trail over native links and navigation semantics. */
+export function Breadcrumb(props: BreadcrumbProps) {
+  const [own, rest] = split(props, ["routes", "activeIndex", "separator"]);
+  const routes = () => own.routes ?? [];
+  const activeIndex = () => own.activeIndex ?? routes().length - 1;
+  const separator = () => own.separator ?? <Icon name="chevron-right" size={11} tint="currentColor" class="text-muted-foreground" />;
+  const item = (route: string | BreadcrumbRoute, index: number) => {
+    const active = index === activeIndex();
+    const label = routeName(route);
+    const content = active || typeof route === "string" || !route.href ? (
+      <Text
+        accessibilityState={active ? { current: "page" } : undefined}
+        class={active ? "text-sm font-medium text-foreground" : "text-sm text-muted-foreground"}
+      >
+        {label}
+      </Text>
+    ) : (
+      <BaseLink
+        href={route.href}
+        onPress={route.onPress}
+        class="self-start text-sm text-muted-foreground transition-colors hover:text-foreground"
+      >
+        <Text class="text-inherit">{label}</Text>
+      </BaseLink>
+    );
+    return (
+      <View class="flex-row items-center gap-1.5">
+        {index > 0 ? separator() : undefined}
+        {content}
+      </View>
+    );
+  };
+  return (
+    <View {...rest} role="navigation" accessibilityLabel={props.accessibilityLabel ?? "Breadcrumb"} class={cx("flex-row flex-wrap items-center gap-1.5", props.class)}>
+      {routes().map(item)}
+    </View>
   );
 }
 

@@ -52,6 +52,16 @@ test("tabs and pagination are controlled", async () => {
   expect(app.accessibility("role:button[3]")?.selected).toBe(true);
 });
 
+test("steps and breadcrumb expose navigation semantics", async () => {
+  const app = await openDemo();
+  await app.waitFor("Breadcrumb");
+  await app.waitFor("Semi Design");
+  await app.press("role:button[Validate]");
+  await app.waitFor("Current step: 2");
+  await app.press("role:button[Publish]");
+  await app.waitFor("Current step: 3");
+});
+
 test("inputs, progress and collapse expose native behavior", async () => {
   const app = await openDemo();
   await app.type("label:Project name", " for NSH");
