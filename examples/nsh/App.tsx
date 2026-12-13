@@ -1,5 +1,5 @@
 import { mount, Scroll, setTheme, signal, Text, View, type JSX } from "nsh";
-import { Window } from "nsh/desktop";
+import { Application, Window } from "nsh/desktop";
 import {
   Avatar,
   Badge,
@@ -43,6 +43,9 @@ import {
 import { semiTheme } from "semi-design/theme";
 
 setTheme(semiTheme);
+
+const mainWindowOpen = signal(true);
+Application.on("reopen", () => mainWindowOpen.set(true));
 
 const selectOptions = [
   { value: "semi", title: "Semi Design" },
@@ -221,4 +224,8 @@ function App() {
   );
 }
 
-mount(() => <Window id="main">{App}</Window>);
+mount(() => (
+  <Window id="main" open={mainWindowOpen()} onOpenChange={({ open }) => mainWindowOpen.set(open)}>
+    {App}
+  </Window>
+));

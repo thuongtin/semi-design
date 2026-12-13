@@ -137,6 +137,16 @@ test("overlay actions wrap within a phone-width viewport", async () => {
   }
 });
 
+test("the macOS window reopens after its close button", async () => {
+  const app = await open("./App.tsx", { width: 500, height: 1600, platform: "macos", clock: { time: new Date(2026, 9, 28, 12) } });
+  expect(app.window("main").state()).not.toBeNull();
+  await app.window("main").pressClose();
+  await app.waitUntil(() => app.window("main").state() === null);
+  await app.reopen();
+  await app.waitUntil(() => app.window("main").state() !== null);
+  await app.waitFor("Semi Design for NSH");
+});
+
 test("applies Semi light and dark background tokens", async () => {
   const light = await open("./App.tsx", { width: 500, height: 1600, clock: {}, colorScheme: "light" });
   const dark = await open("./App.tsx", { width: 500, height: 1600, clock: {}, colorScheme: "dark" });
