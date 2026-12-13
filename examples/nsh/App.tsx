@@ -34,6 +34,8 @@ import {
   Tag,
   TextArea,
   TimeField,
+  Toast,
+  Toaster,
   Tooltip,
   type DatePickerValue,
 } from "semi-design";
@@ -73,7 +75,8 @@ function App() {
   const collapse = signal(["one"]);
 
   return (
-    <Scroll testID="demo-root" class="flex-1 bg-background" contentClass="gap-8 p-6 pb-12">
+    <View class="flex-1 bg-background">
+      <Scroll testID="demo-root" class="flex-1 bg-background" contentClass="gap-8 p-6 pb-12">
       <View class="gap-2">
         <Text class="text-2xl font-bold text-foreground">Semi Design for NSH</Text>
         <Text class="text-sm text-muted-foreground">A styled component library built on nsh/base behavior.</Text>
@@ -177,6 +180,13 @@ function App() {
             onSelect={({ id }) => menuAction.set(id)}
             trigger={<Button type="default" theme="light">Dropdown</Button>}
           />
+          <Button
+            type="default"
+            theme="light"
+            onPress={() => Toast.success("Project saved", { title: "Semi toast", action: "Undo" })}
+          >
+            Show toast
+          </Button>
           <Button type="default" theme="light" onPress={() => modal.set(true)}>Open modal</Button>
           <Popover
             open={open()}
@@ -204,7 +214,9 @@ function App() {
           <Text class="text-sm text-foreground">Dialog content stays composable.</Text>
         </Modal>
       </Section>
-    </Scroll>
+      </Scroll>
+      <Toaster />
+    </View>
   );
 }
 

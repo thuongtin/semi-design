@@ -118,6 +118,15 @@ test("the dropdown chooses a menu item", async () => {
   await app.waitUntil(() => !app.shows("role:menuitem[Edit]"));
 });
 
+test("the toaster shows and dismisses a Semi toast", async () => {
+  const app = await openDemo();
+  await app.press("role:button[Show toast]");
+  await app.waitFor("Project saved");
+  expect(app.accessibility("role:alert")?.name).toBe("Semi toast. Project saved");
+  await app.press("role:button[Close toast]");
+  await app.waitUntil(() => !app.shows("Project saved"));
+});
+
 test("applies Semi light and dark background tokens", async () => {
   const light = await open("./App.tsx", { width: 500, height: 1600, clock: {}, colorScheme: "light" });
   const dark = await open("./App.tsx", { width: 500, height: 1600, clock: {}, colorScheme: "dark" });
