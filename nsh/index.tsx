@@ -12,4 +12,5 @@ export { Slider, type SliderProps } from "./components/Slider";
 export { Avatar, Badge, Banner, Card, Divider, Progress, Tag, type AvatarProps, type BadgeProps, type BannerProps, type CardProps, type ProgressProps, type TagProps } from "./components/Display";
 export { Link, Pagination, Tab, Tabs, type LinkProps, type TabProps, type TabsProps } from "./components/Navigation";
 export { Collapse, CollapseHeader, CollapseItem, CollapsePanel, CollapseTrigger } from "./components/Disclosure";
+export { Dropdown, type DropdownMenuItem, type DropdownProps } from "./components/Menu";
 export { Modal, Popover, Tooltip, type ModalProps } from "./components/Overlay";

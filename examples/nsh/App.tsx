@@ -14,6 +14,7 @@ import {
   CollapseTrigger,
   DatePicker,
   Divider,
+  Dropdown,
   Field,
   Icon,
   Input,
@@ -68,6 +69,7 @@ function App() {
   const page = signal(2);
   const open = signal(false);
   const modal = signal(false);
+  const menuAction = signal("none");
   const collapse = signal(["one"]);
 
   return (
@@ -165,6 +167,16 @@ function App() {
           >
             Tooltip trigger
           </Button>
+          <Dropdown
+            menu={[
+              { id: "edit", label: "Edit" },
+              { id: "copy", label: "Copy" },
+              { separator: true },
+              { id: "delete", label: "Delete", destructive: true },
+            ]}
+            onSelect={({ id }) => menuAction.set(id)}
+            trigger={<Button type="default" theme="light">Dropdown</Button>}
+          />
           <Button type="default" theme="light" onPress={() => modal.set(true)}>Open modal</Button>
           <Popover
             open={open()}
@@ -174,6 +186,7 @@ function App() {
             <Text class="text-sm text-popover-foreground">A themed Semi popover.</Text>
           </Popover>
         </View>
+        <Text class="text-xs text-muted-foreground">Menu action: {menuAction()}</Text>
 
         <Modal
           open={modal()}

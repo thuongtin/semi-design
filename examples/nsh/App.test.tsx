@@ -109,6 +109,15 @@ test("the modal opens and closes through its actions", async () => {
   await app.waitUntil(() => !app.shows("Semi Modal"));
 });
 
+test("the dropdown chooses a menu item", async () => {
+  const app = await openDemo();
+  await app.press("role:button[Dropdown]");
+  await app.waitFor("role:menuitem[Edit]");
+  await app.press("role:menuitem[Edit]");
+  await app.waitFor("Menu action: edit");
+  await app.waitUntil(() => !app.shows("role:menuitem[Edit]"));
+});
+
 test("applies Semi light and dark background tokens", async () => {
   const light = await open("./App.tsx", { width: 500, height: 1600, clock: {}, colorScheme: "light" });
   const dark = await open("./App.tsx", { width: 500, height: 1600, clock: {}, colorScheme: "dark" });
