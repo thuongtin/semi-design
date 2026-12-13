@@ -191,6 +191,12 @@ test("the number input steps within its range", async () => {
   expect(app.accessibility("role:spinbutton[Seats]")?.value).toBe("30");
 });
 
+test("the calendar exposes named month navigation", async () => {
+  const app = await openDemo();
+  expect(app.accessibility("role:button[Previous month]")?.role).toBe("button");
+  expect(app.accessibility("role:button[Next month]")?.role).toBe("button");
+});
+
 test("the date picker chooses and clears a date", async () => {
   const app = await openDemo();
   expect(app.shows("label:2026-09-15")).toBe(true);

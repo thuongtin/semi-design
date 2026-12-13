@@ -58,6 +58,8 @@ export function Calendar(props: CalendarProps) {
       rowClass="gap-1"
       itemClass={calendarItemClass}
       renderItem={props.renderItem ?? renderCalendarItem}
+      previousAccessibilityLabel={props.previousAccessibilityLabel ?? "Previous month"}
+      nextAccessibilityLabel={props.nextAccessibilityLabel ?? "Next month"}
     />
   );
 }
@@ -146,6 +148,8 @@ export function DatePicker(props: DatePickerProps) {
       rowClass="gap-1"
       itemClass={calendarItemClass}
       renderItem={props.renderItem ?? renderCalendarItem}
+      previousAccessibilityLabel={props.previousAccessibilityLabel ?? "Previous month"}
+      nextAccessibilityLabel={props.nextAccessibilityLabel ?? "Next month"}
       timeClass="mt-2 flex-row items-center justify-between border-t border-border pt-2"
       timeFieldClass="flex-row items-center rounded-(--radius) border border-input bg-muted px-2 py-1"
       segmentClass="rounded px-1 text-sm text-foreground focus:bg-accent"
