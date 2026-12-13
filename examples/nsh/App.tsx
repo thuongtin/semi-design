@@ -169,7 +169,7 @@ function App() {
         <Breadcrumb
           routes={[
             { name: "Home", href: "https://semi.design" },
-            { name: "Components", href: "https://semi.design/components" },
+            { name: "Components", href: "https://semi.design/en-US/start/overview" },
             { name: "Semi Design" },
           ]}
         />
