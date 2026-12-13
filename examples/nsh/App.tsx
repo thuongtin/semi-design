@@ -163,7 +163,7 @@ function App() {
             <CollapsePanel>Theme tokens, styled controls, native behavior and headless tests.</CollapsePanel>
           </CollapseItem>
         </Collapse>
-        <View class="flex-row gap-3">
+        <View class="flex-row flex-wrap gap-3">
           <Button
             theme="outline"
             type="default"

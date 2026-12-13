@@ -127,6 +127,16 @@ test("the toaster shows and dismisses a Semi toast", async () => {
   await app.waitUntil(() => !app.shows("Project saved"));
 });
 
+test("overlay actions wrap within a phone-width viewport", async () => {
+  const app = await open("./App.tsx", { width: 360, height: 800, clock: { time: new Date(2026, 9, 28, 12) } });
+  await app.scroll("id:demo-root", 10000);
+  for (const label of ["Dropdown", "Show toast", "Open modal", "Open popover"]) {
+    const box = app.layout(`role:button[${label}]`);
+    expect(box?.clipped).toBe(false);
+    expect((box?.x ?? 999) + (box?.width ?? 999)).toBeLessThanOrEqual(360);
+  }
+});
+
 test("applies Semi light and dark background tokens", async () => {
   const light = await open("./App.tsx", { width: 500, height: 1600, clock: {}, colorScheme: "light" });
   const dark = await open("./App.tsx", { width: 500, height: 1600, clock: {}, colorScheme: "dark" });
