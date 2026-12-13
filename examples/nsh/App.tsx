@@ -147,15 +147,14 @@ function App() {
           <Button
             theme="outline"
             type="default"
-            onPress={() => open.update((value) => !value)}
             tooltip={<Tooltip>Semantic token tooltip</Tooltip>}
           >
-            Popover trigger
+            Tooltip trigger
           </Button>
           <Popover
             open={open()}
             onOpenChange={({ open: next }) => open.set(next)}
-            trigger={<Button type="default" theme="light" onPress={() => open.set(true)}>Open popover</Button>}
+            trigger={<Button type="default" theme="light">Open popover</Button>}
           >
             <Text class="text-sm text-popover-foreground">A themed Semi popover.</Text>
           </Popover>

@@ -62,6 +62,14 @@ test("inputs, progress and collapse expose native behavior", async () => {
   expect(app.accessibility("role:button[What is converted?]")?.expanded).toBe(false);
 });
 
+test("the popover trigger toggles its panel", async () => {
+  const app = await openDemo();
+  await app.press("role:button[Open popover]");
+  await app.waitFor("A themed Semi popover.");
+  await app.press("role:button[Open popover]");
+  await app.waitUntil(() => !app.shows("A themed Semi popover."));
+});
+
 test("applies Semi light and dark background tokens", async () => {
   const light = await open("./App.tsx", { width: 500, height: 1600, clock: {}, colorScheme: "light" });
   const dark = await open("./App.tsx", { width: 500, height: 1600, clock: {}, colorScheme: "dark" });
