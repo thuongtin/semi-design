@@ -208,6 +208,12 @@ test("the time field edits segments", async () => {
   await app.waitUntil(() => app.value("label:Meeting time") === "14:30");
 });
 
+test("the tooltip shows its text on hover", async () => {
+  const app = await open("./App.tsx", { width: 500, height: 1600, platform: "macos", clock: { time: new Date(2026, 9, 28, 12) } });
+  await app.hover("text:Tooltip trigger");
+  await app.waitFor("text:Semantic token tooltip");
+});
+
 test("the popover trigger toggles its panel", async () => {
   const app = await openDemo();
   await app.press("role:button[Open popover]");

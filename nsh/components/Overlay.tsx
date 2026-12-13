@@ -21,7 +21,7 @@ export function Tooltip(props: BaseTooltipProps) {
       startingClass="opacity-0 scale-95"
       endingClass="opacity-0 scale-95"
     >
-      {props.children}
+      {typeof props.children === "string" ? <Text>{props.children}</Text> : props.children}
     </BaseTooltip>
   );
 }
