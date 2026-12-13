@@ -73,13 +73,13 @@ export function Steps(props: StepsProps) {
   const current = () => own.current ?? 0;
   const direction = () => own.direction ?? "horizontal";
   const size = () => own.size ?? "default";
-  const control = (item: StepItem, index: number, status: SemiStepStatus, content: JSX.Element) => {
+  const control = (item: StepItem, index: number, status: () => SemiStepStatus, content: JSX.Element) => {
     if (!own.onChange) return content;
     return (
       <View
         role="button"
         accessibilityLabel={item.title}
-        accessibilityState={{ current: status === "process" ? "step" : undefined }}
+        accessibilityState={{ current: status() === "process" ? "step" : undefined }}
         class="rounded-(--radius) focus-visible:ring-2 focus-visible:ring-ring"
         onPress={() => own.onChange?.({ index, item })}
       >
@@ -88,7 +88,7 @@ export function Steps(props: StepsProps) {
     );
   };
   const horizontal = (item: StepItem, index: number) => {
-    const status = statusOf(item, index, current());
+    const status = () => statusOf(item, index, current());
     const last = index === (own.items?.length ?? 0) - 1;
     return (
       <View class="flex-1 flex-row items-start">
@@ -97,8 +97,8 @@ export function Steps(props: StepsProps) {
           index,
           status,
           <View class="items-center gap-2">
-            <StepCircle index={index} status={status} size={size()} />
-            <StepText item={item} status={status} size={size()} center />
+            <StepCircle index={index} status={status()} size={size()} />
+            <StepText item={item} status={status()} size={size()} center />
           </View>,
         )}
         {!last ? <View class={cx("mx-2 h-px flex-1 bg-border", size() === "small" ? "mt-3" : "mt-4")} /> : undefined}
@@ -106,7 +106,7 @@ export function Steps(props: StepsProps) {
     );
   };
   const vertical = (item: StepItem, index: number) => {
-    const status = statusOf(item, index, current());
+    const status = () => statusOf(item, index, current());
     const last = index === (own.items?.length ?? 0) - 1;
     return (
       control(
@@ -115,11 +115,11 @@ export function Steps(props: StepsProps) {
         status,
         <View class="flex-row gap-3">
           <View class="items-center">
-            <StepCircle index={index} status={status} size={size()} />
+            <StepCircle index={index} status={status()} size={size()} />
             {!last ? <View class="my-1 w-px flex-1 bg-border" style={{ minHeight: 24 }} /> : undefined}
           </View>
           <View class="pb-5 pt-1">
-            <StepText item={item} status={status} size={size()} />
+            <StepText item={item} status={status()} size={size()} />
           </View>
         </View>,
       )

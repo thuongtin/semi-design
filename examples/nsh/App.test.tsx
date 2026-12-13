@@ -129,8 +129,12 @@ test("steps and breadcrumb expose navigation semantics", async () => {
   await app.waitFor("Semi Design");
   await app.press("text:Validate");
   await app.waitFor("Current step: 2");
+  let texts = app.texts();
+  expect(texts.slice(texts.indexOf("Semi Design repository"), texts.indexOf("Current step: 2"))).not.toContain("1");
   await app.press("role:button[Publish]");
   await app.waitFor("Current step: 3");
+  texts = app.texts();
+  expect(texts.slice(texts.indexOf("Semi Design repository"), texts.indexOf("Current step: 3"))).not.toContain("2");
 });
 
 test("the table renders Semi's data rows", async () => {
