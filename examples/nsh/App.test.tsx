@@ -35,8 +35,18 @@ test("the autocomplete filters and chooses a suggestion", async () => {
   await app.type("role:combobox[Component search]", "ta");
   await app.waitFor("role:option[Table]");
   expect(app.shows("role:option[Modal]")).toBe(false);
+  await app.waitFor("AutoComplete: ta");
   await app.press("role:option[Table]");
   await app.waitFor("AutoComplete: Table");
+});
+
+test("the autocomplete keeps free text after the popup closes", async () => {
+  const app = await openDemo();
+  await app.type("role:combobox[Component search]", "ta");
+  await app.waitFor("AutoComplete: ta");
+  await app.back();
+  await app.waitUntil(() => !app.shows("role:option[Table]"));
+  expect(app.value("role:combobox[Component search]")).toBe("ta");
 });
 
 test("the select popup chooses an item", async () => {

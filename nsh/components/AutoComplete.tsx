@@ -30,14 +30,36 @@ function itemOf(item: string | SelectItem): SelectItem {
 
 /** Semi's filtering text input with suggestions, over `nsh/base`'s combobox behavior. */
 export function AutoComplete(props: AutoCompleteProps) {
-  const [own, rest] = split(props, ["data", "size", "invalid", "value", "defaultValue", "onChange"]);
-  const inner = signal(props.defaultValue ? [props.defaultValue] : []);
+  const [own, rest] = split(props, ["data", "size", "invalid", "value", "defaultValue", "onChange", "open", "onOpenChange"]);
+  const inner = signal(props.defaultValue ?? "");
+  const openInner = signal(false);
   const controlled = props.value !== undefined;
-  const items = () => (own.data ?? []).map(itemOf);
-  const value = () => (controlled ? (props.value ? [props.value] : []) : inner());
+  const open = () => props.open ?? openInner();
+  const items = () => {
+    const mapped = (own.data ?? []).map(itemOf);
+    const current = text();
+    return !open() && current && !mapped.some((item) => item.value === current)
+      ? [...mapped, { value: current, title: current }]
+      : mapped;
+  };
+  const text = () => (controlled ? props.value ?? "" : inner());
+  const value = () => {
+    const current = text();
+    return items().some((item) => item.value === current) ? [current] : [];
+  };
   const changed = (event: { value: string[] }) => {
-    if (!controlled) inner.set(event.value);
-    props.onChange?.({ value: event.value[0] ?? null });
+    const next = event.value[0] ?? null;
+    if (!controlled) inner.set(next ?? "");
+    props.onChange?.({ value: next });
+  };
+  const openChanged = (event: { open: boolean }) => {
+    if (props.open === undefined) openInner.set(event.open);
+    props.onOpenChange?.(event);
+  };
+  const queryChanged = (event: { query: string }) => {
+    if (!controlled) inner.set(event.query);
+    props.onChange?.({ value: event.query || null });
+    props.onQueryChange?.(event);
   };
   return (
     <BaseCombobox
@@ -45,6 +67,10 @@ export function AutoComplete(props: AutoCompleteProps) {
       items={items()}
       value={value()}
       onChange={changed}
+      query={text()}
+      onQueryChange={queryChanged}
+      open={open()}
+      onOpenChange={openChanged}
       class={cx(
         "w-full flex-row items-center self-start rounded-(--radius) border bg-muted transition-colors duration-150 motion-reduce:transition-none focus-within:bg-background disabled:opacity-50",
         sizes[own.size ?? "default"],
