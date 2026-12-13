@@ -2,10 +2,13 @@ import { split, Text, token, View, type JSX } from "nsh";
 import {
   Calendar as BaseCalendar,
   DatePicker as BaseDatePicker,
+  TimeField as BaseTimeField,
   type CalendarProps as BaseCalendarProps,
   type DatePickerProps as BaseDatePickerProps,
+  type TimeFieldProps as BaseTimeFieldProps,
   type CalendarEntry,
   type DatePickerValue,
+  type TimeFieldSegmentEntry,
 } from "nsh/base";
 import { Icon } from "../icons";
 import { cx, type SemiSize } from "../utils";
@@ -81,6 +84,39 @@ function valueText(value: DatePickerValue): string | null {
     return null;
   }
   return value?.replace("T", " · ") ?? null;
+}
+
+
+export interface TimeFieldProps extends BaseTimeFieldProps {
+  size?: SemiSize;
+  invalid?: boolean;
+}
+
+function renderTimeSegment(segment: TimeFieldSegmentEntry): JSX.Element {
+  return <Text class="text-inherit">{segment.label}</Text>;
+}
+
+/** Semi's filled time input over `nsh/base`'s segmented time behavior. */
+export function TimeField(props: TimeFieldProps) {
+  const [own, rest] = split(props, ["size", "invalid"]);
+  const edge = () =>
+    own.invalid
+      ? "border-destructive focus-within:border-destructive"
+      : "border-input hover:border-primary focus-within:border-primary";
+  return (
+    <BaseTimeField
+      {...rest}
+      class={cx(
+        "w-28 flex-row items-center self-start rounded-(--radius) border bg-muted transition-colors duration-150 motion-reduce:transition-none focus-within:bg-background disabled:opacity-50",
+        triggerSizes[own.size ?? "default"],
+        edge(),
+        props.class,
+      )}
+      segmentClass="rounded px-0.5 text-foreground focus:bg-accent"
+      separatorClass="text-muted-foreground"
+      renderSegment={props.renderSegment ?? renderTimeSegment}
+    />
+  );
 }
 
 /** Semi's date picker field over `nsh/base`'s calendar popup/sheet. */

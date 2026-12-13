@@ -31,6 +31,7 @@ import {
   Tabs,
   Tag,
   TextArea,
+  TimeField,
   Tooltip,
   type DatePickerValue,
 } from "semi-design";
@@ -60,6 +61,7 @@ function App() {
   const selected = signal<string | null>("semi");
   const seats = signal<number | null>(2);
   const due = signal<DatePickerValue>(null);
+  const meeting = signal<string | null>("09:00");
   const slider = signal(40);
   const tab = signal("overview");
   const page = signal(2);
@@ -93,6 +95,7 @@ function App() {
           <TextArea placeholder="Several lines" rows={3} />
           <NumberInput accessibilityLabel="Seats" value={seats()} min={1} max={8} onChange={({ value }) => seats.set(value)} />
           <DatePicker accessibilityLabel="Due date" value={due()} onChange={({ value }) => due.set(value)} placeholder="Pick a date" cleanable />
+          <TimeField accessibilityLabel="Meeting time" value={meeting()} onChange={({ value }) => meeting.set(value)} />
           <Select
             accessibilityLabel="Framework"
             optionList={selectOptions}

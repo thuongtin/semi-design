@@ -82,6 +82,12 @@ test("the date picker chooses and clears a date", async () => {
   await app.waitUntil(() => app.texts().includes("Pick a date"));
 });
 
+test("the time field edits segments", async () => {
+  const app = await openDemo();
+  await app.type("label:Meeting time", "1430");
+  await app.waitUntil(() => app.value("label:Meeting time") === "14:30");
+});
+
 test("the popover trigger toggles its panel", async () => {
   const app = await openDemo();
   await app.press("role:button[Open popover]");
