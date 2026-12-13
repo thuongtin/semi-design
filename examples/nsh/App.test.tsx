@@ -65,6 +65,21 @@ test("the autocomplete clear button removes typed text", async () => {
   expect(app.value("role:combobox[Component search]")).toBe("");
 });
 
+test("enter accepts a free-text autocomplete value", async () => {
+  const app = await openDemo();
+  await app.type("role:combobox[Component search]", "zz");
+  await app.waitFor("AutoComplete: zz");
+  expect(app.shows("role:option[zz]")).toBe(false);
+  await app.back();
+  await app.waitUntil(() => !app.shows("role:option[Input]"));
+  await app.keyboard.press("down");
+  await app.waitFor("role:option[zz]");
+  await app.keyboard.press("enter");
+  await app.waitUntil(() => !app.shows("role:option[zz]"));
+  expect(app.value("role:combobox[Component search]")).toBe("zz");
+  await app.waitFor("AutoComplete: zz");
+});
+
 test("the autocomplete popup closes while its anchor scrolls", async () => {
   const app = await openDemo();
   await app.type("role:combobox[Component search]", "ta");

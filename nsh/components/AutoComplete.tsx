@@ -29,31 +29,38 @@ function itemOf(item: string | SelectItem): SelectItem {
   return typeof item === "string" ? { value: item, title: item } : item;
 }
 
+const FREE_TEXT = "\u001fsemi-autocomplete-free-text";
+
 /** Semi's filtering text input with suggestions, over `nsh/base`'s combobox behavior. */
 export function AutoComplete(props: AutoCompleteProps) {
   const [own, rest] = split(props, ["data", "size", "invalid", "value", "defaultValue", "onChange"]);
   const inner = signal(props.defaultValue ?? "");
   const query = signal("");
+  const opened = signal(false);
   const controlled = props.value !== undefined;
   const items = () => {
     const mapped = (own.data ?? []).map(itemOf);
     const current = text();
-    return current && !mapped.some((item) => item.value === current)
-      ? [...mapped, { value: current, title: current }]
+    const displayItem = current && (!opened() || !query());
+    return displayItem && !mapped.some((item) => item.value === current)
+      ? [...mapped, { value: FREE_TEXT, title: current }]
       : mapped;
   };
   const text = () => (controlled ? props.value ?? "" : inner());
   const value = () => {
     const current = text();
-    return items().some((item) => item.value === current) ? [current] : [];
+    if (items().some((item) => item.value === current)) return [current];
+    return current ? [FREE_TEXT] : [];
   };
   const changed = (event: { value: string[] }) => {
-    const next = event.value[0] ?? null;
+    const chosen = event.value[0] ?? null;
+    const next = chosen === FREE_TEXT ? text() || null : chosen;
     if (next === null) query.set("");
     if (!controlled) inner.set(next ?? "");
     props.onChange?.({ value: next });
   };
   const openChanged = (event: { open: boolean; reason: OpenChangeReason }) => {
+    opened.set(event.open);
     if (!event.open) query.set("");
     props.onOpenChange?.(event);
   };
