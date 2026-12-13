@@ -1,4 +1,4 @@
-import { safeArea, split, Text, token, View, windowSize, type JSX } from "nsh";
+import { safeArea, split, Text, token, View, type JSX } from "nsh";
 import {
   Popover as BasePopover,
   Tooltip as BaseTooltip,
@@ -99,10 +99,10 @@ export function Drawer(props: DrawerProps) {
       accessibilityLabel={props.accessibilityLabel ?? own.title}
       backdropClass={cx("bg-overlay", props.backdropClass)}
       popupClass={cx("h-full border-l border-border bg-popover text-popover-foreground shadow-xl", props.popupClass)}
-      popupStyle={[{ width: Math.min(own.width ?? 380, windowSize().width - 48) }, props.popupStyle]}
+      popupStyle={[{ width: own.width ?? 380 }, props.popupStyle]}
       footer={own.footer ? <View class="border-t border-border p-4" style={{ paddingBottom: safeArea().bottom + 16 }}>{own.footer}</View> : undefined}
     >
-      <View class="flex-1 gap-4 p-5" style={{ paddingTop: safeArea().top + 20, paddingBottom: safeArea().bottom + 20 }}>
+      <View testID="semi-drawer-content" class="flex-1 gap-4 p-5" style={{ paddingTop: safeArea().top + 20, paddingBottom: safeArea().bottom + 20 }}>
         <View class="flex-row items-start justify-between gap-4">
           <Text class="flex-1 text-base font-semibold text-foreground">{own.title}</Text>
           <If when={own.closable !== false}>

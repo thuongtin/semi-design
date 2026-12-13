@@ -123,6 +123,7 @@ test("the drawer opens and closes through its actions", async () => {
   await app.press("role:button[Open drawer]");
   await app.waitFor("A right-edge panel built on the native sheet primitive.");
   expect(app.accessibility("role:dialog[Semi Drawer]")?.role).toBe("dialog");
+  expect(app.layout("id:semi-drawer-content")?.width).toBe(379);
   await app.press("role:button[Save]");
   await app.waitUntil(() => !app.shows("A right-edge panel built on the native sheet primitive."));
   await app.press("role:button[Open drawer]");
