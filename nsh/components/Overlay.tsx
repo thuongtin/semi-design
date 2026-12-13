@@ -1,4 +1,4 @@
-import { split, Text, token, View, type JSX } from "nsh";
+import { split, Text, token, View, windowSize, type JSX } from "nsh";
 import {
   Popover as BasePopover,
   Tooltip as BaseTooltip,
@@ -99,7 +99,7 @@ export function Drawer(props: DrawerProps) {
       accessibilityLabel={props.accessibilityLabel ?? own.title}
       backdropClass={cx("bg-overlay", props.backdropClass)}
       popupClass={cx("h-full border-l border-border bg-popover text-popover-foreground shadow-xl", props.popupClass)}
-      popupStyle={[{ width: own.width ?? 380, maxWidth: "88%" }, props.popupStyle]}
+      popupStyle={[{ width: Math.min(own.width ?? 380, windowSize().width - 48) }, props.popupStyle]}
       footer={own.footer ? <View class="border-t border-border p-4">{own.footer}</View> : undefined}
     >
       <View class="flex-1 gap-4 p-5">
