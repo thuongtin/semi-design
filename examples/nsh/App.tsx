@@ -3,6 +3,7 @@ import { Application, Window } from "nsh/desktop";
 import {
   AutoComplete,
   Avatar,
+  Carousel,
   Badge,
   Breadcrumb,
   Banner,
@@ -79,6 +80,7 @@ function App() {
   const due = signal<DatePickerValue>(null);
   const meeting = signal<string | null>("09:00");
   const slider = signal(40);
+  const slide = signal(0);
   const tab = signal("overview");
   const page = signal(2);
   const step = signal(0);
@@ -179,6 +181,12 @@ function App() {
           <Avatar name="Semi Design" />
         </View>
         <Progress value={slider()} accessibilityLabel="Demo progress" />
+        <Carousel accessibilityLabel="Feature carousel" class="h-32 w-full max-w-md" activeIndex={slide()} onChange={(index) => slide.set(index)}>
+          <View class="h-full items-center justify-center bg-primary"><Text class="font-semibold text-primary-foreground">Input</Text></View>
+          <View class="h-full items-center justify-center bg-secondary"><Text class="font-semibold text-secondary-foreground">Table</Text></View>
+          <View class="h-full items-center justify-center bg-warning"><Text class="font-semibold text-white">Feedback</Text></View>
+        </Carousel>
+        <Text class="text-xs text-muted-foreground">Carousel slide: {slide() + 1}</Text>
         <Calendar testID="demo-calendar" defaultMonth="2026-09-01" />
         <Divider />
         <Card title="Card title" extra={<Tag color="success">Stable</Tag>}>

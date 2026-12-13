@@ -86,8 +86,20 @@ test("the table renders Semi's data rows", async () => {
     await app.waitFor(text);
   }
   await app.press("id:sort:name");
-  const names = app.texts().filter((text) => ["Input", "Table", "Modal"].includes(text));
-  expect(names.slice(0, 3)).toEqual(["Input", "Modal", "Table"]);
+  const texts = app.texts();
+  const tableNames = texts
+    .slice(texts.indexOf("Current step: 1"), texts.indexOf("Name"))
+    .filter((text) => ["Input", "Table", "Modal"].includes(text));
+  expect(tableNames).toEqual(["Input", "Modal", "Table"]);
+});
+
+test("the carousel controls move through Semi's slides", async () => {
+  const app = await openDemo();
+  await app.waitFor("Carousel slide: 1");
+  await app.press("role:button[Next slide]");
+  await app.waitFor("Carousel slide: 2");
+  await app.press("role:button[Go to slide 3]");
+  await app.waitFor("Carousel slide: 3");
 });
 
 test("the tree expands and selects controlled items", async () => {
