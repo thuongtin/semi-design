@@ -52,6 +52,14 @@ test("tabs and pagination are controlled", async () => {
   expect(app.accessibility("role:button[3]")?.selected).toBe(true);
 });
 
+test("typography exposes headings and semantic text", async () => {
+  const app = await openDemo();
+  await app.waitFor("Typography samples");
+  expect(app.accessibility("role:header[Typography samples]")?.level).toBe(3);
+  await app.waitFor("Semantic text styles use the same foreground scale as Semi.");
+  await app.waitFor("semiTheme");
+});
+
 test("steps and breadcrumb expose navigation semantics", async () => {
   const app = await openDemo();
   await app.waitFor("Breadcrumb");

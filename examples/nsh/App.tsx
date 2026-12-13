@@ -41,6 +41,7 @@ import {
   Toast,
   Toaster,
   Tooltip,
+  Typography,
   type DatePickerValue,
 } from "semi-design";
 import { semiTheme } from "semi-design/theme";
@@ -135,6 +136,10 @@ function App() {
       </Section>
 
       <Section title="Display">
+
+        <Typography.Title heading={3}>Typography samples</Typography.Title>
+        <Typography.Paragraph type="secondary">Semantic text styles use the same foreground scale as Semi.</Typography.Paragraph>
+        <Typography.Text code>semiTheme</Typography.Text>
         <View class="flex-row flex-wrap items-center gap-3">
           <Tag color="primary">Primary</Tag>
           <Tag color="success">Success</Tag>
