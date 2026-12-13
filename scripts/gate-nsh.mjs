@@ -79,7 +79,10 @@ async function pump() {
 }
 
 for (const dir of [join(root, "nsh"), demo]) {
-  watch(dir, { recursive: true }, () => void pump());
+  watch(dir, { recursive: true }, (_event, filename) => {
+    if (filename?.split(/[\\/]/).includes(".nsh")) return;
+    void pump();
+  });
 }
 console.log("Watching nsh library and demo; press Ctrl-C to stop.");
 await pump();
