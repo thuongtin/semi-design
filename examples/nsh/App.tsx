@@ -75,7 +75,7 @@ function App() {
   const collapse = signal(["one"]);
 
   return (
-    <View class="flex-1 bg-background">
+    <View style={{ flex: 1 }} class="bg-background">
       <Scroll testID="demo-root" class="flex-1 bg-background" contentClass="gap-8 p-6 pb-12">
       <View class="gap-2">
         <Text class="text-2xl font-bold text-foreground">Semi Design for NSH</Text>
