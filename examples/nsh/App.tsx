@@ -1,4 +1,5 @@
 import { mount, Scroll, setTheme, signal, Text, View, type JSX } from "nsh";
+import { Window } from "nsh/desktop";
 import {
   Avatar,
   Badge,
@@ -220,4 +221,4 @@ function App() {
   );
 }
 
-mount(App);
+mount(() => <Window id="main">{App}</Window>);
