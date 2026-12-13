@@ -41,6 +41,7 @@ export function Select(props: SelectProps) {
       items={items()}
       value={value()}
       onChange={changed}
+      class={cx("relative", props.class)}
       popupClass="rounded-(--radius-medium) border border-border bg-popover p-1 text-popover-foreground shadow-lg"
       popupStartingClass="opacity-0 scale-95"
       popupEndingClass="opacity-0 scale-95"
@@ -48,7 +49,7 @@ export function Select(props: SelectProps) {
       itemClass="rounded-(--radius) px-2 py-1.5 text-sm text-popover-foreground transition-colors focus:bg-accent selected:bg-primary/10 selected:text-primary disabled:opacity-50"
       groupClass="px-2 py-1 text-xs font-medium text-muted-foreground"
       searchClass="mb-1 h-8 rounded-(--radius) border border-input bg-muted px-2 text-sm text-foreground focus:border-primary"
-      clearButtonClass="rounded-full p-1 hover:bg-muted"
+      clearButtonClass="absolute right-8 top-1/2 -translate-y-1/2 rounded-full p-1 hover:bg-muted"
       clearButton={props.clearButton ?? <Icon name="close" size={12} tint={token("muted-foreground")} />}
       clearButtonAccessibilityLabel={props.clearButtonAccessibilityLabel ?? "Clear selection"}
       trigger={

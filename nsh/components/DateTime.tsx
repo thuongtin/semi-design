@@ -16,7 +16,7 @@ import { cx, type SemiSize } from "../utils";
 export type { DatePickerValue } from "nsh/base";
 
 const calendarItemClass =
-  "size-8 items-center justify-center rounded-(--radius) text-center text-sm text-foreground transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:text-muted-foreground disabled:opacity-40 data-outside:text-muted-foreground/60 data-today:border data-today:border-primary selected:bg-primary selected:text-primary-foreground data-range-middle:rounded-none data-range-middle:bg-primary/10 data-range-middle:text-foreground";
+  "min-w-8 h-8 items-center justify-center whitespace-nowrap rounded-(--radius) px-1 text-center text-sm text-foreground transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:text-muted-foreground disabled:opacity-40 data-outside:text-muted-foreground/60 data-today:border data-today:border-primary selected:bg-primary selected:text-primary-foreground data-range-middle:rounded-none data-range-middle:bg-primary/10 data-range-middle:text-foreground";
 
 const monthsLong = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const monthsShort = monthsLong.map((month) => month.slice(0, 3));
@@ -131,6 +131,7 @@ export function DatePicker(props: DatePickerProps) {
   return (
     <BaseDatePicker
       {...rest}
+      class={cx("relative", props.class)}
       popupClass="rounded-(--radius-medium) border border-border bg-popover p-2 text-popover-foreground shadow-lg"
       popupStartingClass="opacity-0 scale-95"
       popupEndingClass="opacity-0 scale-95"
@@ -149,7 +150,7 @@ export function DatePicker(props: DatePickerProps) {
       timeFieldClass="flex-row items-center rounded-(--radius) border border-input bg-muted px-2 py-1"
       segmentClass="rounded px-1 text-sm text-foreground focus:bg-accent"
       separatorClass="text-sm text-muted-foreground"
-      clearButtonClass="rounded-full p-1 hover:bg-muted"
+      clearButtonClass="absolute right-8 top-1/2 -translate-y-1/2 rounded-full p-1 hover:bg-muted"
       clearButton={props.clearButton ?? <Icon name="close" size={12} tint={token("muted-foreground")} />}
       clearButtonAccessibilityLabel={props.clearButtonAccessibilityLabel ?? "Clear date"}
       trigger={
