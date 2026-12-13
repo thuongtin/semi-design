@@ -34,6 +34,7 @@ import {
   Steps,
   Switch,
   Tab,
+  Table,
   Tabs,
   Tag,
   TextArea,
@@ -81,11 +82,26 @@ function App() {
   const step = signal(0);
   const treeExpanded = signal(["components"]);
   const treeSelected = signal<string | null>("input");
+  const tableSort = signal<{ key: string; direction?: "ascending" | "descending" } | null>(null);
   const open = signal(false);
   const modal = signal(false);
   const drawer = signal(false);
   const menuAction = signal("none");
   const collapse = signal(["one"]);
+
+  const tableRows = [
+    { name: "Input", kind: "Form", status: "Stable" },
+    { name: "Table", kind: "Data", status: "New" },
+    { name: "Modal", kind: "Feedback", status: "Stable" },
+  ];
+  const sortedTableRows = () => {
+    const sort = tableSort();
+    if (!sort) return tableRows;
+    return [...tableRows].sort((a, b) => {
+      const result = a.name.localeCompare(b.name);
+      return sort.direction === "descending" ? -result : result;
+    });
+  };
 
   return (
     <View style={{ flex: 1 }} class="bg-background">
@@ -187,6 +203,21 @@ function App() {
         />
         <Text class="text-xs text-muted-foreground">Current step: {step() + 1}</Text>
 
+
+        <Table
+          accessibilityLabel="Component table"
+          class="h-44"
+          columns={[
+            { key: "name", title: "Name", width: 140, sortable: true },
+            { key: "kind", title: "Kind", width: 120 },
+            { key: "status", title: "Status", width: 120 },
+          ]}
+          dataSource={sortedTableRows()}
+          sort={tableSort()}
+          onSortChange={({ sort }) => tableSort.set(sort)}
+          rowSelectable={false}
+          columnSelectable={false}
+        />
         <Tree
           accessibilityLabel="Component tree"
           items={[

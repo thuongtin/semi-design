@@ -70,6 +70,17 @@ test("steps and breadcrumb expose navigation semantics", async () => {
   await app.waitFor("Current step: 3");
 });
 
+test("the table renders Semi's data rows", async () => {
+  const app = await openDemo();
+  await app.waitFor("Component table");
+  for (const text of ["Name", "Kind", "Status", "Input", "Table", "Modal"]) {
+    await app.waitFor(text);
+  }
+  await app.press("id:sort:name");
+  const names = app.texts().filter((text) => ["Input", "Table", "Modal"].includes(text));
+  expect(names.slice(0, 3)).toEqual(["Input", "Modal", "Table"]);
+});
+
 test("the tree expands and selects controlled items", async () => {
   const app = await openDemo();
   await app.waitFor("Tree selection: input");
