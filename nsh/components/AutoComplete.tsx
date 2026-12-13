@@ -2,6 +2,7 @@ import { signal, split, token, View } from "nsh";
 import {
   Combobox as BaseCombobox,
   type ComboboxProps as BaseComboboxProps,
+  type OpenChangeReason,
   type SelectItem,
 } from "nsh/base";
 import { Icon } from "../icons";
@@ -32,6 +33,7 @@ function itemOf(item: string | SelectItem): SelectItem {
 export function AutoComplete(props: AutoCompleteProps) {
   const [own, rest] = split(props, ["data", "size", "invalid", "value", "defaultValue", "onChange"]);
   const inner = signal(props.defaultValue ?? "");
+  const query = signal("");
   const controlled = props.value !== undefined;
   const items = () => {
     const mapped = (own.data ?? []).map(itemOf);
@@ -47,10 +49,16 @@ export function AutoComplete(props: AutoCompleteProps) {
   };
   const changed = (event: { value: string[] }) => {
     const next = event.value[0] ?? null;
+    if (next === null) query.set("");
     if (!controlled) inner.set(next ?? "");
     props.onChange?.({ value: next });
   };
+  const openChanged = (event: { open: boolean; reason: OpenChangeReason }) => {
+    if (!event.open) query.set("");
+    props.onOpenChange?.(event);
+  };
   const queryChanged = (event: { query: string }) => {
+    query.set(event.query);
     if (!controlled) inner.set(event.query);
     props.onChange?.({ value: event.query || null });
     props.onQueryChange?.(event);
@@ -61,7 +69,9 @@ export function AutoComplete(props: AutoCompleteProps) {
       items={items()}
       value={value()}
       onChange={changed}
+      query={query()}
       onQueryChange={queryChanged}
+      onOpenChange={openChanged}
       class={cx(
         "w-full flex-row items-center self-start rounded-(--radius) border bg-muted transition-colors duration-150 motion-reduce:transition-none focus-within:bg-background disabled:opacity-50",
         sizes[own.size ?? "default"],

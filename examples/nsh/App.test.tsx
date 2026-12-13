@@ -54,6 +54,17 @@ test("the autocomplete keeps free text after the popup closes", async () => {
   expect(app.shows("role:option[Modal]")).toBe(true);
 });
 
+test("the autocomplete clear button removes typed text", async () => {
+  const app = await openDemo();
+  await app.type("role:combobox[Component search]", "ta");
+  await app.waitFor("AutoComplete: ta");
+  await app.back();
+  await app.waitUntil(() => !app.shows("role:option[Table]"));
+  await app.press("role:button[Clear input]");
+  await app.waitFor("AutoComplete: none");
+  expect(app.value("role:combobox[Component search]")).toBe("");
+});
+
 test("the autocomplete popup closes while its anchor scrolls", async () => {
   const app = await openDemo();
   await app.type("role:combobox[Component search]", "ta");
