@@ -95,12 +95,19 @@ test("the table renders Semi's data rows", async () => {
   for (const text of ["Name", "Kind", "Status", "Input", "Table", "Modal"]) {
     await app.waitFor(text);
   }
-  await app.press("id:sort:name");
+  await app.press("text:Name");
+  await app.keyboard.press("space");
   const texts = app.texts();
   const tableNames = texts
     .slice(texts.indexOf("Current step: 1"), texts.indexOf("Name"))
     .filter((text) => ["Input", "Table", "Modal"].includes(text));
   expect(tableNames).toEqual(["Input", "Modal", "Table"]);
+  await app.press("id:sort:name");
+  const sortedTexts = app.texts();
+  const descending = sortedTexts
+    .slice(sortedTexts.indexOf("Current step: 1"), sortedTexts.indexOf("Name"))
+    .filter((text) => ["Input", "Table", "Modal"].includes(text));
+  expect(descending).toEqual(["Table", "Modal", "Input"]);
 });
 
 test("the carousel controls move through Semi's slides", async () => {

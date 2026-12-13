@@ -2,6 +2,7 @@ import { signal, split, token, View } from "nsh";
 import {
   Combobox as BaseCombobox,
   type ComboboxProps as BaseComboboxProps,
+  type OpenChangeReason,
   type SelectItem,
 } from "nsh/base";
 import { Icon } from "../icons";
@@ -52,7 +53,7 @@ export function AutoComplete(props: AutoCompleteProps) {
     if (!controlled) inner.set(next ?? "");
     props.onChange?.({ value: next });
   };
-  const openChanged = (event: { open: boolean }) => {
+  const openChanged = (event: { open: boolean; reason: OpenChangeReason }) => {
     if (props.open === undefined) openInner.set(event.open);
     props.onOpenChange?.(event);
   };

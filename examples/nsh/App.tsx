@@ -235,7 +235,6 @@ function App() {
           sort={tableSort()}
           onSortChange={({ sort }) => tableSort.set(sort)}
           rowSelectable={false}
-          columnSelectable={false}
         />
         <Tree
           accessibilityLabel="Component tree"
