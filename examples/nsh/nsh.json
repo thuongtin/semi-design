@@ -1,0 +1,12 @@
+{
+  "name": "Semi Design NSH Demo",
+  "id": "com.semi.design.nsh.demo",
+  "version": "1.0.0",
+  "build": 1,
+  "dependencies": {
+    "semi-design": {
+      "path": "../.."
+    }
+  },
+  "theme": "../../nsh/theme.json"
+}

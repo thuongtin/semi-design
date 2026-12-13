@@ -1,0 +1,9 @@
+{
+  "name": "semi-design",
+  "version": "0.1.0",
+  "nsh": "^0.9",
+  "exports": {
+    "semi-design": "nsh/index.tsx",
+    "semi-design/theme": "nsh/theme.ts"
+  }
+}

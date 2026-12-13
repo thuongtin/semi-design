@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "name": "semi-design",
+      "version": "0.1.0",
+      "path": "../..",
+      "exports": {
+        "semi-design": "nsh/index.tsx",
+        "semi-design/theme": "nsh/theme.ts"
+      }
+    }
+  ]
+}

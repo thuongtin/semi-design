@@ -1,0 +1,66 @@
+import { expect, open, test } from "nsh/test";
+
+async function openDemo() {
+  return open("./App.tsx", { width: 500, height: 1600, clock: {} });
+}
+
+test("renders the themed gallery", async () => {
+  const app = await openDemo();
+  await app.waitFor("Semi Design for NSH");
+  for (const text of ["TSX nshm", "Primary", "Project name", "Primary", "Card title", "Current tab: overview"]) {
+    expect(app.texts()).toContain(text);
+  }
+  expect(app.enabled("role:button[Disabled]")).toBe(false);
+  expect(app.texts()).toContain("Semi Design repository");
+  expect(app.accessibility("role:link[Semi Design repository]")?.role).toBe("link");
+});
+
+test("controlled checkbox, radio and switch update through onChange", async () => {
+  const app = await openDemo();
+  await app.waitFor("role:checkbox[Checked Controlled by a signal]");
+  expect(app.accessibility("role:checkbox[Checked Controlled by a signal]")?.checked).toBe("true");
+  await app.press("role:checkbox[Checked Controlled by a signal]");
+  expect(app.accessibility("role:checkbox[Checked Controlled by a signal]")?.checked).toBe("false");
+
+  await app.press("role:radio[Choice B]");
+  expect(app.accessibility("role:radio[Choice B]")?.checked).toBe("true");
+
+  expect(app.accessibility("role:switch[Enabled]")?.checked).toBe("true");
+  await app.press("role:switch[Enabled]");
+  expect(app.accessibility("role:switch[Enabled]")?.checked).toBe("false");
+});
+
+test("the select popup chooses an item", async () => {
+  const app = await openDemo();
+  await app.waitFor("role:combobox[Framework]");
+  await app.press("role:combobox[Framework]");
+  await app.waitFor("role:option[Native Shell]");
+  await app.press("role:option[Native Shell]");
+  await app.waitUntil(() => app.texts().includes("Native Shell"));
+  expect(app.shows("role:option[Semi Design]")).toBe(false);
+});
+
+test("tabs and pagination are controlled", async () => {
+  const app = await openDemo();
+  await app.press("role:tab[Spec]");
+  await app.waitFor("Current tab: spec");
+  await app.press("role:button[3]");
+  expect(app.accessibility("role:button[3]")?.selected).toBe(true);
+});
+
+test("inputs, progress and collapse expose native behavior", async () => {
+  const app = await openDemo();
+  await app.type("label:Project name", " for NSH");
+  expect(app.value("label:Project name")).toBe(" for NSH");
+  expect(app.shows("role:progressbar[Demo progress]")).toBe(true);
+  expect(app.accessibility("role:adjustable[Volume]")?.value).toBe("40");
+  await app.press("role:button[What is converted?]");
+  expect(app.accessibility("role:button[What is converted?]")?.expanded).toBe(false);
+});
+
+test("applies Semi light and dark background tokens", async () => {
+  const light = await open("./App.tsx", { width: 500, height: 1600, clock: {}, colorScheme: "light" });
+  const dark = await open("./App.tsx", { width: 500, height: 1600, clock: {}, colorScheme: "dark" });
+  expect(light.viewStyle("id:demo-root")?.backgroundColor).toBe("#ffffffff");
+  expect(dark.viewStyle("id:demo-root")?.backgroundColor).toBe("#16161aff");
+});

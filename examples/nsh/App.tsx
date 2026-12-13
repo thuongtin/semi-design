@@ -1,0 +1,168 @@
+import { mount, Scroll, setTheme, signal, Text, View, type JSX } from "nsh";
+import {
+  Avatar,
+  Badge,
+  Banner,
+  Button,
+  Card,
+  Checkbox,
+  Collapse,
+  CollapseHeader,
+  CollapseItem,
+  CollapsePanel,
+  CollapseTrigger,
+  Divider,
+  Field,
+  Icon,
+  Input,
+  Link,
+  Pagination,
+  Popover,
+  Progress,
+  Radio,
+  RadioGroup,
+  Select,
+  Slider,
+  Switch,
+  Tab,
+  Tabs,
+  Tag,
+  TextArea,
+  Tooltip,
+} from "semi-design";
+import { semiTheme } from "semi-design/theme";
+
+setTheme(semiTheme);
+
+const selectOptions = [
+  { value: "semi", title: "Semi Design" },
+  { value: "nsh", title: "Native Shell" },
+  { value: "rust", title: "Rust", disabled: true },
+];
+
+function Section(props: { title: string; children: JSX.Element }) {
+  return (
+    <View class="gap-3">
+      <Text class="text-lg font-semibold text-foreground">{props.title}</Text>
+      {props.children}
+    </View>
+  );
+}
+
+function App() {
+  const checked = signal(true);
+  const radio = signal("a");
+  const switched = signal(true);
+  const selected = signal<string | null>("semi");
+  const slider = signal(40);
+  const tab = signal("overview");
+  const page = signal(2);
+  const open = signal(false);
+  const collapse = signal(["one"]);
+
+  return (
+    <Scroll testID="demo-root" class="flex-1 bg-background" contentClass="gap-8 p-6 pb-12">
+      <View class="gap-2">
+        <Text class="text-2xl font-bold text-foreground">Semi Design for NSH</Text>
+        <Text class="text-sm text-muted-foreground">A styled component library built on nsh/base behavior.</Text>
+      </View>
+
+      <Banner type="primary" title="TSX nshm" description="Components consume semantic theme tokens and native controls." />
+
+      <Section title="Buttons">
+        <View class="flex-row flex-wrap gap-3">
+          <Button onPress={() => {}}>Primary</Button>
+          <Button type="secondary" theme="light" onPress={() => {}}>Secondary</Button>
+          <Button type="danger" theme="outline" onPress={() => {}}>Danger</Button>
+          <Button type="warning" theme="borderless" onPress={() => {}}>Warning</Button>
+          <Button loading onPress={() => {}}>Loading</Button>
+          <Button disabled onPress={() => {}}>Disabled</Button>
+        </View>
+      </Section>
+
+      <Section title="Forms">
+        <View class="max-w-md gap-4">
+          <Field label="Project name" placeholder="semi-design" help="Native input with Semi's filled well." />
+          <Input placeholder="Search" prefix={<Icon name="search" size={14} />} />
+          <TextArea placeholder="Several lines" rows={3} />
+          <Select
+            accessibilityLabel="Framework"
+            optionList={selectOptions}
+            value={selected()}
+            onChange={({ value }) => selected.set(value)}
+            placeholder="Choose a framework"
+            cleanable
+            searchable
+          />
+        </View>
+      </Section>
+
+      <Section title="Controls">
+        <Checkbox checked={checked()} onChange={({ checked: next }) => checked.set(next)} label="Checked" extra="Controlled by a signal" />
+        <RadioGroup accessibilityLabel="Choices" direction="horizontal">
+          <Radio checked={radio() === "a"} onChange={() => radio.set("a")} label="Choice A" />
+          <Radio checked={radio() === "b"} onChange={() => radio.set("b")} label="Choice B" />
+        </RadioGroup>
+        <Switch checked={switched()} onChange={({ checked: next }) => switched.set(next)} label="Enabled" />
+        <Slider accessibilityLabel="Volume" value={slider()} onChange={({ value }) => slider.set(value as number)} min={0} max={100} label="Volume" showValue />
+      </Section>
+
+      <Section title="Display">
+        <View class="flex-row flex-wrap items-center gap-3">
+          <Tag color="primary">Primary</Tag>
+          <Tag color="success">Success</Tag>
+          <Tag color="warning">Warning</Tag>
+          <Tag color="danger">Danger</Tag>
+          <Badge count={8} />
+          <Avatar name="Semi Design" />
+        </View>
+        <Progress value={slider()} accessibilityLabel="Demo progress" />
+        <Divider />
+        <Card title="Card title" extra={<Tag color="success">Stable</Tag>}>
+          <Text class="text-sm text-muted-foreground">Cards use the popover/card surface tokens and Semi's medium radius.</Text>
+        </Card>
+      </Section>
+
+      <Section title="Navigation">
+        <Tabs accessibilityLabel="Demo sections">
+          <Tab selected={tab() === "overview"} onPress={() => tab.set("overview")}>Overview</Tab>
+          <Tab selected={tab() === "spec"} onPress={() => tab.set("spec")}>Spec</Tab>
+          <Tab selected={tab() === "tokens"} onPress={() => tab.set("tokens")}>Tokens</Tab>
+        </Tabs>
+        <Text class="text-sm text-muted-foreground">Current tab: {tab()}</Text>
+        <Pagination page={page()} totalPages={8} onChange={({ page: next }) => page.set(next)} accessibilityLabel="Demo pages" />
+        <Link href="https://github.com/thuongtin/semi-design">Semi Design repository</Link>
+      </Section>
+
+      <Section title="Disclosure and overlays">
+        <Collapse value={collapse()} onChange={({ value }) => collapse.set(value)}>
+          <CollapseItem value="one">
+            <CollapseHeader>
+              <CollapseTrigger>What is converted?</CollapseTrigger>
+            </CollapseHeader>
+            <CollapsePanel>Theme tokens, styled controls, native behavior and headless tests.</CollapsePanel>
+          </CollapseItem>
+        </Collapse>
+        <View class="flex-row gap-3">
+          <Button
+            theme="outline"
+            type="default"
+            onPress={() => open.update((value) => !value)}
+            tooltip={<Tooltip>Semantic token tooltip</Tooltip>}
+          >
+            Popover trigger
+          </Button>
+          <Popover
+            open={open()}
+            onOpenChange={({ open: next }) => open.set(next)}
+            trigger={<Button type="default" theme="light" onPress={() => open.set(true)}>Open popover</Button>}
+          >
+            <Text class="text-sm text-popover-foreground">A themed Semi popover.</Text>
+          </Popover>
+        </View>
+      </Section>
+    </Scroll>
+  );
+}
+
+mount(App);

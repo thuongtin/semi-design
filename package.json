@@ -41,7 +41,9 @@
         "cypress:coverage": "npx wait-on http://127.0.0.1:6006 && ./node_modules/.bin/cypress run",
         "postcypress:coverage": "yarn coverage:merge",
         "posttest:coverage": "yarn coverage:merge",
-        "coverage:merge": "npx istanbul-combine -d test/merged -p detail -r lcov -r json cypress/coverage/coverage-final.json test/coverage/coverage-final.json"
+        "coverage:merge": "npx istanbul-combine -d test/merged -p detail -r lcov -r json cypress/coverage/coverage-final.json test/coverage/coverage-final.json",
+        "gate:nsh": "node scripts/gate-nsh.mjs",
+        "gate:nsh:watch": "node scripts/gate-nsh.mjs --watch"
     },
     "engines": {
         "node": ">= 20.0.0"
