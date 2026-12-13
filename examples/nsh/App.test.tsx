@@ -86,6 +86,11 @@ test("the autocomplete popup closes while its anchor scrolls", async () => {
   await app.waitFor("role:option[Table]");
   await app.scroll("id:demo-root", 500);
   await app.waitUntil(() => !app.shows("role:option[Table]"));
+  await app.keyboard.press("down");
+  await app.waitFor("role:option[Input]");
+  expect(app.shows("role:option[Table]")).toBe(true);
+  expect(app.shows("role:option[Modal]")).toBe(true);
+  expect(app.value("role:combobox[Component search]")).toBe("ta");
 });
 
 test("the select popup chooses an item", async () => {

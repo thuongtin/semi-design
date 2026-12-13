@@ -1,4 +1,4 @@
-import { signal, split, token, View } from "nsh";
+import { effect, signal, split, token, View } from "nsh";
 import {
   Combobox as BaseCombobox,
   type ComboboxProps as BaseComboboxProps,
@@ -38,6 +38,11 @@ export function AutoComplete(props: AutoCompleteProps) {
   const query = signal("");
   const opened = signal(false);
   const controlled = props.value !== undefined;
+  effect(() => {
+    if (props.open === undefined) return;
+    opened.set(props.open === true);
+    if (!props.open) query.set("");
+  });
   const items = () => {
     const mapped = (own.data ?? []).map(itemOf);
     const current = text();
