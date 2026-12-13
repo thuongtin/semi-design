@@ -4,7 +4,7 @@ export { cx } from "./utils";
 export type { SemiSize, SemiTone } from "./utils";
 
 export { Button, type ButtonProps, type SemiButtonTheme, type SemiButtonType } from "./components/Button";
-export { Field, Input, TextArea, type FieldProps, type InputProps, type TextAreaProps } from "./components/Input";
+export { Field, Input, NumberInput, TextArea, type FieldProps, type InputProps, type NumberInputProps, type TextAreaProps } from "./components/Input";
 export { Checkbox, Radio, RadioGroup, Switch, type CheckboxProps, type RadioGroupProps, type RadioProps, type SwitchProps } from "./components/Controls";
 export { Select, type SelectProps } from "./components/Select";
 export { Slider, type SliderProps } from "./components/Slider";

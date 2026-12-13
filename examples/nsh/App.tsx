@@ -16,6 +16,7 @@ import {
   Icon,
   Input,
   Link,
+  NumberInput,
   Pagination,
   Popover,
   Progress,
@@ -54,6 +55,7 @@ function App() {
   const radio = signal("a");
   const switched = signal(true);
   const selected = signal<string | null>("semi");
+  const seats = signal<number | null>(2);
   const slider = signal(40);
   const tab = signal("overview");
   const page = signal(2);
@@ -85,6 +87,7 @@ function App() {
           <Field label="Project name" placeholder="semi-design" help="Native input with Semi's filled well." />
           <Input placeholder="Search" prefix={<Icon name="search" size={14} />} />
           <TextArea placeholder="Several lines" rows={3} />
+          <NumberInput accessibilityLabel="Seats" value={seats()} min={1} max={8} onChange={({ value }) => seats.set(value)} />
           <Select
             accessibilityLabel="Framework"
             optionList={selectOptions}

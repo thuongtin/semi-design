@@ -1,5 +1,11 @@
 import { split, Text, token, View, type JSX } from "nsh";
-import { Input as BaseInput, type InputProps as BaseInputProps } from "nsh/base";
+import {
+  Input as BaseInput,
+  NumberInput as BaseNumberInput,
+  type InputProps as BaseInputProps,
+  type NumberInputProps as BaseNumberInputProps,
+} from "nsh/base";
+import { Icon } from "../icons";
 import { cx, type SemiSize } from "../utils";
 
 export interface InputProps extends BaseInputProps {
@@ -43,6 +49,40 @@ export function Input(props: InputProps) {
       />
       {own.suffix}
     </View>
+  );
+}
+
+export interface NumberInputProps extends BaseNumberInputProps {
+  size?: SemiSize;
+  /** Error state (Semi's `validateStatus="error"`). */
+  invalid?: boolean;
+}
+
+/** Semi's filled numeric input with native stepping behavior. */
+export function NumberInput(props: NumberInputProps) {
+  const [own, rest] = split(props, ["size", "invalid"]);
+  const edge = () =>
+    own.invalid
+      ? "border-destructive focus-within:border-destructive"
+      : "border-input hover:border-primary focus-within:border-primary";
+  return (
+    <BaseNumberInput
+      {...rest}
+      controlsRight={props.controlsRight ?? true}
+      class={cx(
+        "w-32 flex-row items-center self-start rounded-(--radius) border bg-muted transition-colors duration-150 motion-reduce:transition-none focus-within:bg-background disabled:opacity-50",
+        sizes[own.size ?? "default"],
+        edge(),
+        props.class,
+      )}
+      inputClass="flex-1 border-0 bg-transparent px-3 py-1 text-foreground"
+      inputStyle={[{ placeholderColor: token("muted-foreground") }, props.inputStyle]}
+      controlsClass="w-6 border-l border-input"
+      incrementButtonClass="h-1/2 items-center justify-center hover:bg-accent active:bg-fill-2 disabled:opacity-40"
+      decrementButtonClass="h-1/2 items-center justify-center border-t border-input hover:bg-accent active:bg-fill-2 disabled:opacity-40"
+      incrementButton={props.incrementButton ?? <Icon name="plus" size={12} tint={token("muted-foreground")} />}
+      decrementButton={props.decrementButton ?? <Icon name="minus" size={12} tint={token("muted-foreground")} />}
+    />
   );
 }
 

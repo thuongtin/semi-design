@@ -4,6 +4,7 @@ import { Canvas, type CanvasRenderingContext2D } from "nsh";
 export type SemiIconName =
   | "check"
   | "minus"
+  | "plus"
   | "chevron-down"
   | "chevron-right"
   | "close"
@@ -34,6 +35,10 @@ function drawGlyph(cx: CanvasRenderingContext2D, name: SemiIconName) {
       return;
     case "minus":
       stroke(cx, [[4, 8], [12, 8]]);
+      return;
+    case "plus":
+      stroke(cx, [[4, 8], [12, 8]]);
+      stroke(cx, [[8, 4], [8, 12]]);
       return;
     case "chevron-down":
       stroke(cx, [[4, 6], [8, 10], [12, 6]]);

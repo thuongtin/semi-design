@@ -62,6 +62,15 @@ test("inputs, progress and collapse expose native behavior", async () => {
   expect(app.accessibility("role:button[What is converted?]")?.expanded).toBe(false);
 });
 
+test("the number input steps within its range", async () => {
+  const app = await openDemo();
+  await app.type("label:Seats", "");
+  await app.keyboard.press("up");
+  await app.waitUntil(() => app.accessibility("role:spinbutton[Seats]")?.value === "3");
+  await app.type("label:Seats", "0");
+  expect(app.accessibility("role:spinbutton[Seats]")?.value).toBe("30");
+});
+
 test("the popover trigger toggles its panel", async () => {
   const app = await openDemo();
   await app.press("role:button[Open popover]");
