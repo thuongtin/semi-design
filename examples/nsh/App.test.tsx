@@ -131,6 +131,18 @@ test("the drawer opens and closes through its actions", async () => {
   await app.waitUntil(() => !app.shows("A right-edge panel built on the native sheet primitive."));
 });
 
+test("the drawer clears the phone safe-area inset", async () => {
+  const app = await open("./App.tsx", {
+    width: 390,
+    height: 1600,
+    safeArea: { top: 47, bottom: 34 },
+    clock: { time: new Date(2026, 9, 28, 12) },
+  });
+  await app.press("role:button[Open drawer]");
+  await app.waitFor("role:button[Close drawer]");
+  expect(app.layout("role:button[Close drawer]")?.y).toBeGreaterThanOrEqual(47);
+});
+
 test("the toaster shows and dismisses a Semi toast", async () => {
   const app = await openDemo();
   await app.press("role:button[Show toast]");
