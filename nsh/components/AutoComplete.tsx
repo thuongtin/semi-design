@@ -2,7 +2,6 @@ import { signal, split, token, View } from "nsh";
 import {
   Combobox as BaseCombobox,
   type ComboboxProps as BaseComboboxProps,
-  type OpenChangeReason,
   type SelectItem,
 } from "nsh/base";
 import { Icon } from "../icons";
@@ -31,15 +30,13 @@ function itemOf(item: string | SelectItem): SelectItem {
 
 /** Semi's filtering text input with suggestions, over `nsh/base`'s combobox behavior. */
 export function AutoComplete(props: AutoCompleteProps) {
-  const [own, rest] = split(props, ["data", "size", "invalid", "value", "defaultValue", "onChange", "open", "onOpenChange"]);
+  const [own, rest] = split(props, ["data", "size", "invalid", "value", "defaultValue", "onChange"]);
   const inner = signal(props.defaultValue ?? "");
-  const openInner = signal(false);
   const controlled = props.value !== undefined;
-  const open = () => props.open ?? openInner();
   const items = () => {
     const mapped = (own.data ?? []).map(itemOf);
     const current = text();
-    return !open() && current && !mapped.some((item) => item.value === current)
+    return current && !mapped.some((item) => item.value === current)
       ? [...mapped, { value: current, title: current }]
       : mapped;
   };
@@ -52,10 +49,6 @@ export function AutoComplete(props: AutoCompleteProps) {
     const next = event.value[0] ?? null;
     if (!controlled) inner.set(next ?? "");
     props.onChange?.({ value: next });
-  };
-  const openChanged = (event: { open: boolean; reason: OpenChangeReason }) => {
-    if (props.open === undefined) openInner.set(event.open);
-    props.onOpenChange?.(event);
   };
   const queryChanged = (event: { query: string }) => {
     if (!controlled) inner.set(event.query);
@@ -70,8 +63,6 @@ export function AutoComplete(props: AutoCompleteProps) {
       onChange={changed}
       query={text()}
       onQueryChange={queryChanged}
-      open={open()}
-      onOpenChange={openChanged}
       class={cx(
         "w-full flex-row items-center self-start rounded-(--radius) border bg-muted transition-colors duration-150 motion-reduce:transition-none focus-within:bg-background disabled:opacity-50",
         sizes[own.size ?? "default"],
