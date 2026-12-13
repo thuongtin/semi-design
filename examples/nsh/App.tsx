@@ -5,12 +5,14 @@ import {
   Banner,
   Button,
   Card,
+  Calendar,
   Checkbox,
   Collapse,
   CollapseHeader,
   CollapseItem,
   CollapsePanel,
   CollapseTrigger,
+  DatePicker,
   Divider,
   Field,
   Icon,
@@ -30,6 +32,7 @@ import {
   Tag,
   TextArea,
   Tooltip,
+  type DatePickerValue,
 } from "semi-design";
 import { semiTheme } from "semi-design/theme";
 
@@ -56,6 +59,7 @@ function App() {
   const switched = signal(true);
   const selected = signal<string | null>("semi");
   const seats = signal<number | null>(2);
+  const due = signal<DatePickerValue>(null);
   const slider = signal(40);
   const tab = signal("overview");
   const page = signal(2);
@@ -88,6 +92,7 @@ function App() {
           <Input placeholder="Search" prefix={<Icon name="search" size={14} />} />
           <TextArea placeholder="Several lines" rows={3} />
           <NumberInput accessibilityLabel="Seats" value={seats()} min={1} max={8} onChange={({ value }) => seats.set(value)} />
+          <DatePicker accessibilityLabel="Due date" value={due()} onChange={({ value }) => due.set(value)} placeholder="Pick a date" cleanable />
           <Select
             accessibilityLabel="Framework"
             optionList={selectOptions}
@@ -120,6 +125,7 @@ function App() {
           <Avatar name="Semi Design" />
         </View>
         <Progress value={slider()} accessibilityLabel="Demo progress" />
+        <Calendar testID="demo-calendar" defaultMonth="2026-09-01" />
         <Divider />
         <Card title="Card title" extra={<Tag color="success">Stable</Tag>}>
           <Text class="text-sm text-muted-foreground">Cards use the popover/card surface tokens and Semi's medium radius.</Text>

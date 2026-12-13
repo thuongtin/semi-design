@@ -6,6 +6,7 @@ export type SemiIconName =
   | "minus"
   | "plus"
   | "chevron-down"
+  | "chevron-left"
   | "chevron-right"
   | "close"
   | "search"
@@ -42,6 +43,9 @@ function drawGlyph(cx: CanvasRenderingContext2D, name: SemiIconName) {
       return;
     case "chevron-down":
       stroke(cx, [[4, 6], [8, 10], [12, 6]]);
+      return;
+    case "chevron-left":
+      stroke(cx, [[10, 4], [6, 8], [10, 12]]);
       return;
     case "chevron-right":
       stroke(cx, [[6, 4], [10, 8], [6, 12]]);

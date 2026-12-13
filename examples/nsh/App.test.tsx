@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 async function openDemo() {
-  return open("./App.tsx", { width: 500, height: 1600, clock: {} });
+  return open("./App.tsx", { width: 500, height: 1600, clock: { time: new Date(2026, 9, 28, 12) } });
 }
 
 test("renders the themed gallery", async () => {
@@ -69,6 +69,17 @@ test("the number input steps within its range", async () => {
   await app.waitUntil(() => app.accessibility("role:spinbutton[Seats]")?.value === "3");
   await app.type("label:Seats", "0");
   expect(app.accessibility("role:spinbutton[Seats]")?.value).toBe("30");
+});
+
+test("the date picker chooses and clears a date", async () => {
+  const app = await openDemo();
+  expect(app.shows("label:2026-09-15")).toBe(true);
+  await app.press("role:combobox[Due date]");
+  await app.waitFor("label:2026-10-30");
+  await app.press("label:2026-10-30");
+  await app.waitUntil(() => app.texts().includes("2026-10-30"));
+  await app.press("role:button[Clear date]");
+  await app.waitUntil(() => app.texts().includes("Pick a date"));
 });
 
 test("the popover trigger toggles its panel", async () => {
