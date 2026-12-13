@@ -99,7 +99,7 @@ export function Drawer(props: DrawerProps) {
       accessibilityLabel={props.accessibilityLabel ?? own.title}
       backdropClass={cx("bg-overlay", props.backdropClass)}
       popupClass={cx("h-full border-l border-border bg-popover text-popover-foreground shadow-xl", props.popupClass)}
-      popupStyle={[{ width: own.width ?? 380 }, props.popupStyle]}
+      popupStyle={[{ width: own.width ?? 380, maxWidth: "84%" }, props.popupStyle]}
       footer={own.footer ? <View class="border-t border-border p-4" style={{ paddingBottom: safeArea().bottom + 16 }}>{own.footer}</View> : undefined}
     >
       <View testID="semi-drawer-content" class="flex-1 gap-4 p-5" style={{ paddingTop: safeArea().top + 20, paddingBottom: safeArea().bottom + 20 }}>

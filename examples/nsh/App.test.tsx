@@ -144,6 +144,16 @@ test("the drawer clears the phone safe-area inset", async () => {
   expect(app.layout("role:button[Close drawer]")?.y).toBeGreaterThanOrEqual(47);
 });
 
+test("the drawer leaves backdrop visible on a narrow phone", async () => {
+  const app = await open("./App.tsx", { width: 320, height: 900, clock: { time: new Date(2026, 9, 28, 12) } });
+  await app.scroll("id:demo-root", 10000);
+  await app.press("role:button[Open drawer]");
+  await app.waitFor("role:button[Close drawer]");
+  const content = app.layout("id:semi-drawer-content");
+  expect(content?.x).toBeGreaterThan(30);
+  expect((content?.x ?? 0) + (content?.width ?? 999)).toBeLessThanOrEqual(320);
+});
+
 test("the toaster shows and dismisses a Semi toast", async () => {
   const app = await openDemo();
   await app.press("role:button[Show toast]");
