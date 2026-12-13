@@ -30,6 +30,15 @@ test("controlled checkbox, radio and switch update through onChange", async () =
   expect(app.accessibility("role:switch[Enabled]")?.checked).toBe("false");
 });
 
+test("the autocomplete filters and chooses a suggestion", async () => {
+  const app = await openDemo();
+  await app.type("role:combobox[Component search]", "ta");
+  await app.waitFor("role:option[Table]");
+  expect(app.shows("role:option[Modal]")).toBe(false);
+  await app.press("role:option[Table]");
+  await app.waitFor("AutoComplete: Table");
+});
+
 test("the select popup chooses an item", async () => {
   const app = await openDemo();
   await app.waitFor("role:combobox[Framework]");

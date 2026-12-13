@@ -1,0 +1,68 @@
+import { signal, split, token, View } from "nsh";
+import {
+  Combobox as BaseCombobox,
+  type ComboboxProps as BaseComboboxProps,
+  type SelectItem,
+} from "nsh/base";
+import { Icon } from "../icons";
+import { cx, type SemiSize } from "../utils";
+
+export interface AutoCompleteProps extends Omit<BaseComboboxProps, "items" | "value" | "defaultValue" | "multiple" | "onChange"> {
+  /** Semi's string suggestions, or native `SelectItem`s. */
+  data?: (string | SelectItem)[];
+  /** Semi's single string value. */
+  value?: string | null;
+  defaultValue?: string | null;
+  size?: SemiSize;
+  invalid?: boolean;
+  onChange?: (event: { value: string | null }) => void;
+}
+
+const sizes: Record<SemiSize, string> = {
+  small: "min-h-6 text-xs",
+  default: "min-h-8 text-sm",
+  large: "min-h-10 text-sm",
+};
+
+function itemOf(item: string | SelectItem): SelectItem {
+  return typeof item === "string" ? { value: item, title: item } : item;
+}
+
+/** Semi's filtering text input with suggestions, over `nsh/base`'s combobox behavior. */
+export function AutoComplete(props: AutoCompleteProps) {
+  const [own, rest] = split(props, ["data", "size", "invalid", "value", "defaultValue", "onChange"]);
+  const inner = signal(props.defaultValue ? [props.defaultValue] : []);
+  const controlled = props.value !== undefined;
+  const items = () => (own.data ?? []).map(itemOf);
+  const value = () => (controlled ? (props.value ? [props.value] : []) : inner());
+  const changed = (event: { value: string[] }) => {
+    if (!controlled) inner.set(event.value);
+    props.onChange?.({ value: event.value[0] ?? null });
+  };
+  return (
+    <BaseCombobox
+      {...rest}
+      items={items()}
+      value={value()}
+      onChange={changed}
+      class={cx(
+        "w-full flex-row items-center self-start rounded-(--radius) border bg-muted transition-colors duration-150 motion-reduce:transition-none focus-within:bg-background disabled:opacity-50",
+        sizes[own.size ?? "default"],
+        own.invalid ? "border-destructive focus-within:border-destructive" : "border-input hover:border-primary focus-within:border-primary",
+        props.class,
+      )}
+      inputClass="flex-1 border-0 bg-transparent px-3 py-1 text-foreground"
+      inputStyle={[{ placeholderColor: token("muted-foreground") }, props.inputStyle]}
+      popupClass="rounded-(--radius-medium) border border-border bg-popover p-1 text-popover-foreground shadow-lg"
+      popupStartingClass="opacity-0 scale-95"
+      popupEndingClass="opacity-0 scale-95"
+      listClass="gap-0.5"
+      itemClass="rounded-(--radius) px-2 py-1.5 text-sm text-popover-foreground transition-colors focus:bg-accent selected:bg-primary/10 selected:text-primary disabled:opacity-50"
+      groupClass="px-2 py-1 text-xs font-medium text-muted-foreground"
+      clearButtonClass="rounded-full p-1 hover:bg-muted"
+      clearButton={props.clearButton ?? <Icon name="close" size={12} tint={token("muted-foreground")} />}
+      clearButtonAccessibilityLabel={props.clearButtonAccessibilityLabel ?? "Clear input"}
+      triggerButton={props.triggerButton ?? <View class="px-2"><Icon name="chevron-down" size={14} tint={token("muted-foreground")} /></View>}
+    />
+  );
+}

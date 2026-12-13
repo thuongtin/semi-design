@@ -6,6 +6,7 @@ export type { SemiSize, SemiTone } from "./utils";
 export { Button, type ButtonProps, type SemiButtonTheme, type SemiButtonType } from "./components/Button";
 export { Field, Input, NumberInput, TextArea, type FieldProps, type InputProps, type NumberInputProps, type TextAreaProps } from "./components/Input";
 export { Checkbox, Radio, RadioGroup, Switch, type CheckboxProps, type RadioGroupProps, type RadioProps, type SwitchProps } from "./components/Controls";
+export { AutoComplete, type AutoCompleteProps } from "./components/AutoComplete";
 export { Select, type SelectProps } from "./components/Select";
 export { Calendar, DatePicker, TimeField, type CalendarProps, type DatePickerProps, type DatePickerValue, type TimeFieldProps } from "./components/DateTime";
 export { Slider, type SliderProps } from "./components/Slider";

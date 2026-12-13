@@ -1,6 +1,7 @@
 import { mount, Scroll, setTheme, signal, Text, View, type JSX } from "nsh";
 import { Application, Window } from "nsh/desktop";
 import {
+  AutoComplete,
   Avatar,
   Badge,
   Breadcrumb,
@@ -73,6 +74,7 @@ function App() {
   const radio = signal("a");
   const switched = signal(true);
   const selected = signal<string | null>("semi");
+  const auto = signal<string | null>(null);
   const seats = signal<number | null>(2);
   const due = signal<DatePickerValue>(null);
   const meeting = signal<string | null>("09:00");
@@ -128,6 +130,15 @@ function App() {
         <View class="max-w-md gap-4">
           <Field label="Project name" placeholder="semi-design" help="Native input with Semi's filled well." />
           <Input placeholder="Search" prefix={<Icon name="search" size={14} />} />
+          <AutoComplete
+            accessibilityLabel="Component search"
+            data={["Input", "Table", "Modal"]}
+            value={auto()}
+            onChange={({ value }) => auto.set(value)}
+            placeholder="Type a component"
+            cleanable
+          />
+          <Text class="text-xs text-muted-foreground">AutoComplete: {auto() ?? "none"}</Text>
           <TextArea placeholder="Several lines" rows={3} />
           <NumberInput accessibilityLabel="Seats" value={seats()} min={1} max={8} onChange={({ value }) => seats.set(value)} />
           <DatePicker accessibilityLabel="Due date" value={due()} onChange={({ value }) => due.set(value)} placeholder="Pick a date" cleanable />
