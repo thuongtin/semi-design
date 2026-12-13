@@ -64,7 +64,7 @@ test("steps and breadcrumb expose navigation semantics", async () => {
   const app = await openDemo();
   await app.waitFor("Breadcrumb");
   await app.waitFor("Semi Design");
-  await app.press("role:button[Validate]");
+  await app.press("text:Validate");
   await app.waitFor("Current step: 2");
   await app.press("role:button[Publish]");
   await app.waitFor("Current step: 3");
