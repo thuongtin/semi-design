@@ -38,6 +38,10 @@ test("the select popup chooses an item", async () => {
   await app.press("role:option[Native Shell]");
   await app.waitUntil(() => app.texts().includes("Native Shell"));
   expect(app.shows("role:option[Semi Design]")).toBe(false);
+
+  expect(app.shows("role:button[Clear selection]")).toBe(true);
+  await app.press("role:button[Clear selection]");
+  await app.waitUntil(() => app.texts().includes("Choose a framework"));
 });
 
 test("tabs and pagination are controlled", async () => {

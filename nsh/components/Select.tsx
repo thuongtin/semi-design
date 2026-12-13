@@ -49,6 +49,8 @@ export function Select(props: SelectProps) {
       groupClass="px-2 py-1 text-xs font-medium text-muted-foreground"
       searchClass="mb-1 h-8 rounded-(--radius) border border-input bg-muted px-2 text-sm text-foreground focus:border-primary"
       clearButtonClass="rounded-full p-1 hover:bg-muted"
+      clearButton={props.clearButton ?? <Icon name="close" size={12} tint={token("muted-foreground")} />}
+      clearButtonAccessibilityLabel={props.clearButtonAccessibilityLabel ?? "Clear selection"}
       trigger={
         <View
           class={cx(
