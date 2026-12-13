@@ -18,6 +18,7 @@ import {
   Icon,
   Input,
   Link,
+  Modal,
   NumberInput,
   Pagination,
   Popover,
@@ -66,6 +67,7 @@ function App() {
   const tab = signal("overview");
   const page = signal(2);
   const open = signal(false);
+  const modal = signal(false);
   const collapse = signal(["one"]);
 
   return (
@@ -163,6 +165,7 @@ function App() {
           >
             Tooltip trigger
           </Button>
+          <Button type="default" theme="light" onPress={() => modal.set(true)}>Open modal</Button>
           <Popover
             open={open()}
             onOpenChange={({ open: next }) => open.set(next)}
@@ -171,6 +174,22 @@ function App() {
             <Text class="text-sm text-popover-foreground">A themed Semi popover.</Text>
           </Popover>
         </View>
+
+        <Modal
+          open={modal()}
+          title="Semi Modal"
+          description="A centered native dialog using overlay tokens."
+          onCancel={() => modal.set(false)}
+          onOpenChange={({ open: next }) => modal.set(next)}
+          footer={
+            <View class="flex-row justify-end gap-2">
+              <Button type="default" theme="light" onPress={() => modal.set(false)}>Cancel</Button>
+              <Button onPress={() => modal.set(false)}>OK</Button>
+            </View>
+          }
+        >
+          <Text class="text-sm text-foreground">Dialog content stays composable.</Text>
+        </Modal>
       </Section>
     </Scroll>
   );

@@ -96,6 +96,19 @@ test("the popover trigger toggles its panel", async () => {
   await app.waitUntil(() => !app.shows("A themed Semi popover."));
 });
 
+test("the modal opens and closes through its actions", async () => {
+  const app = await openDemo();
+  await app.press("role:button[Open modal]");
+  await app.waitFor("Semi Modal");
+  expect(app.accessibility("role:dialog[Semi Modal]")?.role).toBe("dialog");
+  await app.press("role:button[OK]");
+  await app.waitUntil(() => !app.shows("Semi Modal"));
+  await app.press("role:button[Open modal]");
+  await app.waitFor("Semi Modal");
+  await app.press("role:button[Close]");
+  await app.waitUntil(() => !app.shows("Semi Modal"));
+});
+
 test("applies Semi light and dark background tokens", async () => {
   const light = await open("./App.tsx", { width: 500, height: 1600, clock: {}, colorScheme: "light" });
   const dark = await open("./App.tsx", { width: 500, height: 1600, clock: {}, colorScheme: "dark" });
