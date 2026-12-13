@@ -61,7 +61,6 @@ export function AutoComplete(props: AutoCompleteProps) {
       items={items()}
       value={value()}
       onChange={changed}
-      query={text()}
       onQueryChange={queryChanged}
       class={cx(
         "w-full flex-row items-center self-start rounded-(--radius) border bg-muted transition-colors duration-150 motion-reduce:transition-none focus-within:bg-background disabled:opacity-50",

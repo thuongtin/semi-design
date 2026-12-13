@@ -50,6 +50,8 @@ test("the autocomplete keeps free text after the popup closes", async () => {
   await app.keyboard.press("down");
   await app.waitFor("role:option[Table]");
   expect(app.value("role:combobox[Component search]")).toBe("ta");
+  expect(app.shows("role:option[Input]")).toBe(true);
+  expect(app.shows("role:option[Modal]")).toBe(true);
 });
 
 test("the select popup chooses an item", async () => {
