@@ -2,7 +2,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync, watch } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const demo = join(root, "examples/nsh");
@@ -26,7 +26,12 @@ async function gates() {
     if (!existsSync(join(root, file))) throw new Error(`missing export file ${file}`);
   }
 
-  const { semiTheme } = await import(pathToFileURL(join(root, "nsh/theme.ts")));
+  const themeSource = readFileSync(join(root, "nsh/theme.ts"), "utf8");
+  const themeMatch = themeSource.match(/export const semiTheme: Theme = (\{[\s\S]*?\n\});/);
+  if (!themeMatch) throw new Error("nsh/theme.ts must export semiTheme as a static object");
+  // Node 20 cannot import TypeScript directly; a fresh data module also avoids watch-mode module cache.
+  const themeModule = `export default ${themeMatch[1]}`;
+  const { default: semiTheme } = await import(`data:text/javascript;base64,${Buffer.from(themeModule).toString("base64")}`);
   const themeJson = JSON.parse(readFileSync(join(root, "nsh/theme.json"), "utf8"));
   if (JSON.stringify(semiTheme.cssVars) !== JSON.stringify(themeJson.cssVars)) {
     throw new Error("nsh/theme.ts and nsh/theme.json differ; regenerate theme.json");
