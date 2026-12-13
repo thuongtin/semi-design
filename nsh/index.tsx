@@ -14,4 +14,4 @@ export { Link, Pagination, Tab, Tabs, type LinkProps, type TabProps, type TabsPr
 export { Collapse, CollapseHeader, CollapseItem, CollapsePanel, CollapseTrigger } from "./components/Disclosure";
 export { Dropdown, type DropdownMenuItem, type DropdownProps } from "./components/Menu";
 export { Toast, Toaster, type SemiToastOptions, type SemiToastType, type ToasterProps } from "./components/Toast";
-export { Modal, Popover, Tooltip, type ModalProps } from "./components/Overlay";
+export { Drawer, Modal, Popover, Tooltip, type DrawerProps, type ModalProps } from "./components/Overlay";

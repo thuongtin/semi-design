@@ -118,6 +118,19 @@ test("the dropdown chooses a menu item", async () => {
   await app.waitUntil(() => !app.shows("role:menuitem[Edit]"));
 });
 
+test("the drawer opens and closes through its actions", async () => {
+  const app = await openDemo();
+  await app.press("role:button[Open drawer]");
+  await app.waitFor("A right-edge panel built on the native sheet primitive.");
+  expect(app.accessibility("role:dialog[Semi Drawer]")?.role).toBe("dialog");
+  await app.press("role:button[Save]");
+  await app.waitUntil(() => !app.shows("A right-edge panel built on the native sheet primitive."));
+  await app.press("role:button[Open drawer]");
+  await app.waitFor("Semi Drawer");
+  await app.press("role:button[Close drawer]");
+  await app.waitUntil(() => !app.shows("A right-edge panel built on the native sheet primitive."));
+});
+
 test("the toaster shows and dismisses a Semi toast", async () => {
   const app = await openDemo();
   await app.press("role:button[Show toast]");
@@ -130,7 +143,7 @@ test("the toaster shows and dismisses a Semi toast", async () => {
 test("overlay actions wrap within a phone-width viewport", async () => {
   const app = await open("./App.tsx", { width: 360, height: 800, clock: { time: new Date(2026, 9, 28, 12) } });
   await app.scroll("id:demo-root", 10000);
-  for (const label of ["Dropdown", "Show toast", "Open modal", "Open popover"]) {
+  for (const label of ["Dropdown", "Show toast", "Open modal", "Open drawer", "Open popover"]) {
     const box = app.layout(`role:button[${label}]`);
     expect(box?.clipped).toBe(false);
     expect((box?.x ?? 999) + (box?.width ?? 999)).toBeLessThanOrEqual(360);

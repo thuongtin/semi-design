@@ -15,6 +15,7 @@ import {
   CollapseTrigger,
   DatePicker,
   Divider,
+  Drawer,
   Dropdown,
   Field,
   Icon,
@@ -75,6 +76,7 @@ function App() {
   const page = signal(2);
   const open = signal(false);
   const modal = signal(false);
+  const drawer = signal(false);
   const menuAction = signal("none");
   const collapse = signal(["one"]);
 
@@ -192,6 +194,7 @@ function App() {
             Show toast
           </Button>
           <Button type="default" theme="light" onPress={() => modal.set(true)}>Open modal</Button>
+          <Button type="default" theme="light" onPress={() => drawer.set(true)}>Open drawer</Button>
           <Popover
             open={open()}
             onOpenChange={({ open: next }) => open.set(next)}
@@ -201,6 +204,22 @@ function App() {
           </Popover>
         </View>
         <Text class="text-xs text-muted-foreground">Menu action: {menuAction()}</Text>
+
+
+        <Drawer
+          open={drawer()}
+          title="Semi Drawer"
+          onCancel={() => drawer.set(false)}
+          onOpenChange={({ open: next }) => drawer.set(next)}
+          footer={
+            <View class="flex-row justify-end gap-2">
+              <Button type="default" theme="light" onPress={() => drawer.set(false)}>Cancel</Button>
+              <Button onPress={() => drawer.set(false)}>Save</Button>
+            </View>
+          }
+        >
+          <Text class="text-sm text-foreground">A right-edge panel built on the native sheet primitive.</Text>
+        </Drawer>
 
         <Modal
           open={modal()}
