@@ -153,7 +153,7 @@ export function Pagination(props: BasePaginationProps) {
   return (
     <BasePagination
       {...props}
-      class={cx("flex-row items-center gap-1", props.class)}
+      class={cx("flex-row flex-wrap items-center gap-1", props.class)}
       visiblePages={props.visiblePages ?? 7}
       itemClass="min-w-8 items-center justify-center rounded-(--radius) px-2 py-1 text-sm text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring selected:bg-primary/10 selected:font-semibold selected:text-primary disabled:opacity-40"
       renderItem={props.renderItem ?? ((item) => {
