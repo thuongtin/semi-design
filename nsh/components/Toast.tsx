@@ -72,8 +72,11 @@ function run() {
 
 function show(options: SemiToastOptions): string {
   const id = options.id ?? `semi-toast-${++count}`;
-  contents.set({ ...contents(), [id]: { ...options, id, closeable: options.closeable ?? options.closable ?? true } });
-  manager.push(id, id, { timeout: options.duration ?? 3000 });
+  const duration = options.duration ?? 3000;
+  contents.set({ ...contents(), [id]: { ...options, id, duration, closeable: options.closeable ?? options.closable ?? true } });
+  if (Number.isFinite(duration)) lingering.set(id, duration);
+  else lingering.delete(id);
+  manager.push(id, id, { timeout: Infinity });
   run();
   return id;
 }
