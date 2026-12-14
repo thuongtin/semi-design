@@ -120,7 +120,7 @@ function App() {
 
       <Section title="Buttons">
         <View class="flex-row flex-wrap gap-3">
-          <Button onPress={() => {}}>Primary</Button>
+          <Button theme="solid" onPress={() => {}}>Primary</Button>
           <Button type="secondary" theme="light" onPress={() => {}}>Secondary</Button>
           <Button type="danger" theme="outline" onPress={() => {}}>Danger</Button>
           <Button type="warning" theme="borderless" onPress={() => {}}>Warning</Button>
@@ -272,7 +272,7 @@ function App() {
         <View class="flex-row flex-wrap gap-3">
           <Button
             theme="outline"
-            type="default"
+            type="tertiary"
             tooltip={<Tooltip>Semantic token tooltip</Tooltip>}
           >
             Tooltip trigger
@@ -285,21 +285,21 @@ function App() {
               { id: "delete", label: "Delete", destructive: true },
             ]}
             onSelect={({ id }) => menuAction.set(id)}
-            trigger={<Button type="default" theme="light">Dropdown</Button>}
+            trigger={<Button type="tertiary" theme="light">Dropdown</Button>}
           />
           <Button
-            type="default"
+            type="tertiary"
             theme="light"
             onPress={() => Toast.success("Project saved", { title: "Semi toast", action: "Undo" })}
           >
             Show toast
           </Button>
-          <Button type="default" theme="light" onPress={() => modal.set(true)}>Open modal</Button>
-          <Button type="default" theme="light" onPress={() => drawer.set(true)}>Open drawer</Button>
+          <Button type="tertiary" theme="light" onPress={() => modal.set(true)}>Open modal</Button>
+          <Button type="tertiary" theme="light" onPress={() => drawer.set(true)}>Open drawer</Button>
           <Popover
             open={open()}
             onOpenChange={({ open: next }) => open.set(next)}
-            trigger={<Button type="default" theme="light">Open popover</Button>}
+            trigger={<Button type="tertiary" theme="light">Open popover</Button>}
           >
             <Text class="text-sm text-popover-foreground">A themed Semi popover.</Text>
           </Popover>
@@ -314,7 +314,7 @@ function App() {
           onOpenChange={({ open: next }) => drawer.set(next)}
           footer={
             <View class="flex-row justify-end gap-2">
-              <Button type="default" theme="light" onPress={() => drawer.set(false)}>Cancel</Button>
+              <Button type="tertiary" theme="light" onPress={() => drawer.set(false)}>Cancel</Button>
               <Button onPress={() => drawer.set(false)}>Save</Button>
             </View>
           }
@@ -330,7 +330,7 @@ function App() {
           onOpenChange={({ open: next }) => modal.set(next)}
           footer={
             <View class="flex-row justify-end gap-2">
-              <Button type="default" theme="light" onPress={() => modal.set(false)}>Cancel</Button>
+              <Button type="tertiary" theme="light" onPress={() => modal.set(false)}>Cancel</Button>
               <Button onPress={() => modal.set(false)}>OK</Button>
             </View>
           }

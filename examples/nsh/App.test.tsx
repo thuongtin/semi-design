@@ -339,4 +339,8 @@ test("applies Semi light and dark background tokens", async () => {
   expect(dark.viewStyle("id:demo-root")?.backgroundColor).toBe("#16161aff");
   expect(light.viewStyle("role:button[Primary]")?.backgroundColor).toBe("#0064faff");
   expect(dark.viewStyle("role:button[Primary]")?.backgroundColor).toBe("#54a9ffff");
+  expect(light.viewStyle("role:button[Loading]")?.backgroundColor).toBe("#2e32380d");
+  expect(dark.viewStyle("role:button[Loading]")?.backgroundColor).toBe("#ffffff1f");
+  expect(light.viewStyle("role:button[Disabled]")?.backgroundColor).toBe("#e6e8eaff");
+  expect(dark.viewStyle("role:button[Disabled]")?.backgroundColor).toBe("#2e3238ff");
 });
