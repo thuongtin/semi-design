@@ -307,7 +307,7 @@ test("the toaster shows and dismisses a Semi toast", async () => {
   const app = await openDemo();
   await app.press("role:button[Show toast]");
   await app.waitFor("Project saved");
-  expect(app.accessibility("role:alert")?.name).toBe("Semi toast. Project saved");
+  expect(app.accessibility("role:alert[Semi toast. Project saved]")?.name).toBe("Semi toast. Project saved");
   await app.press("role:button[Close toast]");
   await app.waitUntil(() => !app.shows("Project saved"));
 });

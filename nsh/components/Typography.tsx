@@ -24,9 +24,9 @@ export interface TypographyTextProps {
 
 const toneClasses: Record<SemiTypographyType, string> = {
   primary: "text-foreground",
-  secondary: "text-muted-foreground",
-  tertiary: "text-muted-foreground/80",
-  quaternary: "text-muted-foreground/60",
+  secondary: "text-text-1",
+  tertiary: "text-text-2",
+  quaternary: "text-text-3",
   success: "text-success",
   warning: "text-warning",
   danger: "text-destructive",
@@ -59,8 +59,8 @@ function typographyClass(props: TypographyTextProps, defaults: { size: string; t
     weightClass(props.weight, props.strong),
     props.underline && "underline",
     props.delete && "line-through",
-    props.mark && "rounded-sm bg-warning/20 px-0.5",
-    props.code && "rounded-(--radius) bg-muted px-1 py-0.5 font-mono text-xs",
+    props.mark && "rounded-sm bg-primary/10 px-0.5",
+    props.code && "rounded-(--radius) border border-border bg-muted px-1 py-0.5 font-mono text-xs text-muted-foreground",
     props.disabled && "opacity-50",
     props.class,
   );
@@ -68,7 +68,7 @@ function typographyClass(props: TypographyTextProps, defaults: { size: string; t
 
 /** Semi's inline text typography. */
 export function TypographyText(props: TypographyTextProps) {
-  const [own] = split(props, ["type", "size", "weight", "strong", "disabled", "underline", "delete", "mark", "code"]);
+  const [own] = split(props, ["type", "size", "weight", "strong", "disabled", "underline", "delete", "mark", "code", "class"]);
   return (
     <Text
       accessibilityLabel={props.accessibilityLabel}
@@ -85,17 +85,17 @@ export interface TypographyTitleProps extends Omit<TypographyTextProps, "size"> 
 }
 
 const headingSizes = {
-  1: "text-3xl",
-  2: "text-2xl",
-  3: "text-xl",
-  4: "text-lg",
-  5: "text-base",
-  6: "text-sm",
+  1: "text-[32px]",
+  2: "text-[28px]",
+  3: "text-2xl",
+  4: "text-xl",
+  5: "text-lg",
+  6: "text-base",
 } as const;
 
 /** Semi's semantic heading typography. */
 export function TypographyTitle(props: TypographyTitleProps) {
-  const [own] = split(props, ["type", "weight", "strong", "disabled", "underline", "delete", "mark", "code", "heading"]);
+  const [own] = split(props, ["type", "weight", "strong", "disabled", "underline", "delete", "mark", "code", "heading", "class"]);
   const heading = own.heading ?? 1;
   return (
     <Text
@@ -116,7 +116,7 @@ export interface TypographyParagraphProps extends TypographyTextProps {
 
 /** Semi's body paragraph typography. */
 export function TypographyParagraph(props: TypographyParagraphProps) {
-  const [own] = split(props, ["type", "size", "weight", "strong", "disabled", "underline", "delete", "mark", "code", "spacing"]);
+  const [own] = split(props, ["type", "size", "weight", "strong", "disabled", "underline", "delete", "mark", "code", "spacing", "class"]);
   return (
     <Text
       accessibilityLabel={props.accessibilityLabel}
