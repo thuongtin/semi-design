@@ -16,11 +16,11 @@ import { cx, type SemiSize } from "../utils";
 export type { DatePickerValue } from "nsh/base";
 
 const calendarItemClass =
-  "min-w-8 h-8 items-center justify-center whitespace-nowrap rounded-(--radius) px-1 text-center text-sm text-foreground transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:text-muted-foreground disabled:opacity-40 data-outside:text-muted-foreground/60 data-today:border data-today:border-primary selected:bg-primary selected:text-primary-foreground data-range-middle:rounded-none data-range-middle:bg-primary/10 data-range-middle:text-foreground";
+  "min-w-8 h-8 items-center justify-center whitespace-nowrap rounded-(--radius) px-1 text-center text-sm text-foreground transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:bg-disabled-fill disabled:text-muted-foreground data-outside:opacity-0 data-today:font-semibold data-today:text-primary selected:bg-primary selected:text-primary-foreground data-range-middle:rounded-none data-range-middle:bg-primary/10 data-range-middle:text-foreground";
 
 const monthsLong = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const monthsShort = monthsLong.map((month) => month.slice(0, 3));
-const weekdays = ["S", "M", "T", "W", "T", "F", "S"];
+const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 function itemText(item: CalendarEntry): string {
   switch (item.kind) {
@@ -39,8 +39,8 @@ function itemText(item: CalendarEntry): string {
 }
 
 function renderCalendarItem(item: CalendarEntry): JSX.Element {
-  if (item.kind === "previous") return <Icon name="chevron-left" size={14} tint="currentColor" />;
-  if (item.kind === "next") return <Icon name="chevron-right" size={14} tint="currentColor" />;
+  if (item.kind === "previous") return <Icon name="chevron-left" size={14} tint={token("muted-foreground")} />;
+  if (item.kind === "next") return <Icon name="chevron-right" size={14} tint={token("muted-foreground")} />;
   return <Text class={item.kind === "weekday" ? "text-xs font-medium text-muted-foreground" : "text-inherit"}>{itemText(item)}</Text>;
 }
 
@@ -72,20 +72,20 @@ export interface DatePickerProps extends BaseDatePickerProps {
 }
 
 const triggerSizes: Record<SemiSize, string> = {
-  small: "min-h-6 px-2 text-xs",
+  small: "min-h-6 px-2 text-sm",
   default: "min-h-8 px-3 text-sm",
-  large: "min-h-10 px-3 text-sm",
+  large: "min-h-10 px-3 text-base",
 };
 
 function valueText(value: DatePickerValue): string | null {
   if (Array.isArray(value)) {
     const [start, end] = value;
-    if (start && end) return `${start} → ${end}`;
-    if (start) return `${start} →`;
-    if (end) return `→ ${end}`;
+    if (start && end) return `${start} ~ ${end}`;
+    if (start) return `${start} ~ `;
+    if (end) return ` ~ ${end}`;
     return null;
   }
-  return value?.replace("T", " · ") ?? null;
+  return value?.replace("T", " ") ?? null;
 }
 
 
@@ -101,17 +101,15 @@ function renderTimeSegment(segment: TimeFieldSegmentEntry): JSX.Element {
 /** Semi's filled time input over `nsh/base`'s segmented time behavior. */
 export function TimeField(props: TimeFieldProps) {
   const [own, rest] = split(props, ["size", "invalid"]);
-  const edge = () =>
-    own.invalid
-      ? "border-destructive focus-within:border-destructive"
-      : "border-input hover:border-primary focus-within:border-primary";
   return (
     <BaseTimeField
       {...rest}
       class={cx(
-        "w-28 flex-row items-center self-start rounded-(--radius) border bg-muted transition-colors duration-150 motion-reduce:transition-none focus-within:bg-background disabled:opacity-50",
+        "w-28 flex-row items-center self-start rounded-(--radius) border transition-colors duration-150 motion-reduce:transition-none disabled:opacity-50",
         triggerSizes[own.size ?? "default"],
-        edge(),
+        own.invalid
+          ? "border-destructive-light-default bg-destructive-light-default hover:border-destructive-light-hover hover:bg-destructive-light-hover focus-within:border-destructive focus-within:bg-destructive-light-default"
+          : "border-transparent bg-muted hover:bg-accent focus-within:border-primary focus-within:bg-muted",
         props.class,
       )}
       segmentClass="rounded px-0.5 text-foreground focus:bg-accent"
@@ -125,11 +123,7 @@ export function TimeField(props: TimeFieldProps) {
 export function DatePicker(props: DatePickerProps) {
   const [own, rest] = split(props, ["placeholder", "size", "invalid"]);
   const text = () => valueText(props.value ?? props.defaultValue ?? null);
-  const label = () => text() ?? own.placeholder ?? (props.range ? "Select dates" : "Select date");
-  const edge = () =>
-    own.invalid
-      ? "border-destructive aria-expanded:border-destructive"
-      : "border-input hover:border-primary aria-expanded:border-primary";
+  const label = () => text() ?? own.placeholder ?? (props.range ? "Start date ~ End date" : "Select date");
   return (
     <BaseDatePicker
       {...rest}
@@ -151,23 +145,25 @@ export function DatePicker(props: DatePickerProps) {
       previousAccessibilityLabel={props.previousAccessibilityLabel ?? "Previous month"}
       nextAccessibilityLabel={props.nextAccessibilityLabel ?? "Next month"}
       timeClass="mt-2 flex-row items-center justify-between border-t border-border pt-2"
-      timeFieldClass="flex-row items-center rounded-(--radius) border border-input bg-muted px-2 py-1"
+      timeFieldClass="flex-row items-center rounded-(--radius) border border-transparent bg-muted px-2 py-1"
       segmentClass="rounded px-1 text-sm text-foreground focus:bg-accent"
       separatorClass="text-sm text-muted-foreground"
-      clearButtonClass="absolute right-8 top-1/2 -translate-y-1/2 rounded-full p-1 hover:bg-muted"
+      clearButtonClass={cx("absolute top-1/2 -translate-y-1/2 rounded-full p-1 hover:bg-muted", text() ? "right-2" : "right-8")}
       clearButton={props.clearButton ?? <Icon name="close" size={12} tint={token("muted-foreground")} />}
       clearButtonAccessibilityLabel={props.clearButtonAccessibilityLabel ?? "Clear date"}
       trigger={
         props.trigger ?? (
           <View
             class={cx(
-              "group w-56 flex-row items-center justify-between gap-2 rounded-(--radius) border bg-muted transition-colors duration-150 motion-reduce:transition-none",
+              "group w-56 flex-row items-center justify-between gap-2 rounded-(--radius) border transition-colors duration-150 motion-reduce:transition-none",
               triggerSizes[own.size ?? "default"],
-              edge(),
+              own.invalid
+                ? "border-destructive-light-default bg-destructive-light-default hover:border-destructive-light-hover hover:bg-destructive-light-hover aria-expanded:border-destructive"
+                : "border-transparent bg-muted hover:bg-accent aria-expanded:border-primary",
             )}
           >
             <Text class={text() ? "text-foreground" : "text-muted-foreground"}>{label()}</Text>
-            <Icon name="chevron-down" size={14} tint={token("muted-foreground")} class="transition-transform duration-150 group-aria-expanded:rotate-180" />
+            {text() ? null : <Icon name="calendar" size={14} tint={token("muted-foreground")} />}
           </View>
         )
       }

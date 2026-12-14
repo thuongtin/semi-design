@@ -17,10 +17,10 @@ test("renders the themed gallery", async () => {
 
 test("controlled checkbox, radio and switch update through onChange", async () => {
   const app = await openDemo();
-  await app.waitFor("role:checkbox[Checked Controlled by a signal]");
-  expect(app.accessibility("role:checkbox[Checked Controlled by a signal]")?.checked).toBe("true");
-  await app.press("role:checkbox[Checked Controlled by a signal]");
-  expect(app.accessibility("role:checkbox[Checked Controlled by a signal]")?.checked).toBe("false");
+  await app.waitFor("role:checkbox[Checked]");
+  expect(app.accessibility("role:checkbox[Checked]")?.checked).toBe("true");
+  await app.press("role:checkbox[Checked]");
+  expect(app.accessibility("role:checkbox[Checked]")?.checked).toBe("false");
 
   await app.press("role:radio[Choice B]");
   expect(app.accessibility("role:radio[Choice B]")?.checked).toBe("true");

@@ -24,8 +24,9 @@ export function Checkbox(props: CheckboxProps) {
   return (
     <BaseCheckbox
       {...rest}
+      accessibilityLabel={own.label ?? props.accessibilityLabel}
       class={cx("group flex-row items-center gap-2 self-start disabled:opacity-50", props.class)}
-      indicatorClass="size-4 items-center justify-center rounded-[3px] border border-input bg-transparent transition-colors duration-150 hover:border-primary checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary disabled:border-border disabled:bg-muted"
+      indicatorClass="size-4 items-center justify-center rounded-[3px] border border-text-3 bg-transparent transition-colors duration-150 hover:border-primary hover:bg-muted checked:border-primary checked:bg-primary checked:hover:border-primary-hover checked:hover:bg-primary-hover indeterminate:border-primary indeterminate:bg-primary indeterminate:hover:border-primary-hover indeterminate:hover:bg-primary-hover disabled:border-border disabled:bg-disabled-fill checked:disabled:border-primary-disabled checked:disabled:bg-primary-disabled indeterminate:disabled:border-primary-disabled indeterminate:disabled:bg-primary-disabled"
       indicator={
         terminal || (!props.checked && !props.indeterminate) ? undefined : (
           <Icon name={props.indeterminate ? "minus" : "check"} size={12} tint={token("primary-foreground")} />
@@ -37,7 +38,7 @@ export function Checkbox(props: CheckboxProps) {
           <Text class="text-sm text-foreground">{own.label ?? props.children}</Text>
         </If>
         <If when={own.extra}>
-          <Text class="text-xs text-muted-foreground">{own.extra}</Text>
+          <Text class="text-sm text-muted-foreground">{own.extra}</Text>
         </If>
       </View>
     </BaseCheckbox>
@@ -54,10 +55,10 @@ export function Radio(props: RadioProps) {
   const [own, rest] = split(props, ["label", "extra"]);
   const terminal = platform.idiom === "terminal";
   return (
-    <BaseRadio {...rest} class={cx("group flex-row items-center gap-2 self-start disabled:opacity-50", props.class)}>
+    <BaseRadio {...rest} accessibilityLabel={own.label ?? props.accessibilityLabel} class={cx("group flex-row items-center gap-2 self-start disabled:opacity-50", props.class)}>
       {!terminal && (
-        <View class="size-4 items-center justify-center rounded-full border border-input transition-colors duration-150 group-hover:border-primary group-checked:border-primary group-disabled:border-border">
-          <View class="size-2 rounded-full bg-transparent group-checked:bg-primary group-disabled:bg-muted-foreground" />
+        <View class="size-4 items-center justify-center rounded-full border border-text-3 bg-transparent transition-colors duration-150 group-hover:border-primary group-hover:bg-muted group-checked:border-primary group-checked:bg-primary group-disabled:border-border group-disabled:bg-disabled-fill group-checked:group-disabled:border-primary-disabled group-checked:group-disabled:bg-primary-disabled">
+          <View class="size-2 rounded-full bg-transparent group-checked:bg-primary-foreground" />
         </View>
       )}
       <View class="gap-0.5">
@@ -65,7 +66,7 @@ export function Radio(props: RadioProps) {
           <Text class="text-sm text-foreground">{own.label ?? props.children}</Text>
         </If>
         <If when={own.extra}>
-          <Text class="text-xs text-muted-foreground">{own.extra}</Text>
+          <Text class="text-sm text-muted-foreground">{own.extra}</Text>
         </If>
       </View>
     </BaseRadio>
@@ -78,7 +79,7 @@ export interface RadioGroupProps extends BaseRadioGroupProps {
 
 export function RadioGroup(props: RadioGroupProps) {
   const [own, rest] = split(props, ["direction"]);
-  return <BaseRadioGroup {...rest} axis={own.direction ?? props.axis} class={cx(own.direction === "vertical" ? "gap-3" : "flex-row flex-wrap gap-4", props.class)}>{props.children}</BaseRadioGroup>;
+  return <BaseRadioGroup {...rest} axis={own.direction ?? props.axis ?? "horizontal"} class={cx(own.direction === "vertical" ? "gap-3" : "flex-row flex-wrap gap-4", props.class)}>{props.children}</BaseRadioGroup>;
 }
 
 export interface SwitchProps extends BaseSwitchProps {
@@ -95,11 +96,11 @@ export function Switch(props: SwitchProps) {
       {...rest}
       class={cx("flex-row items-center gap-2 self-start disabled:opacity-50", props.class)}
       trackClass={cx(
-        small ? "h-4 w-7 rounded-full p-0.5" : "h-5 w-9 rounded-full p-0.5",
-        "bg-muted transition-colors duration-150 checked:bg-primary active:opacity-90",
+        small ? "h-4 w-[26px] rounded-full p-0.5" : "h-6 w-10 rounded-full p-[3px]",
+        "bg-muted transition-colors duration-150 hover:bg-accent checked:bg-success checked:hover:bg-success-hover active:opacity-90 focus-visible:ring-2 focus-visible:ring-primary-light-active",
       )}
       thumbClass={cx(
-        small ? "size-3 rounded-full checked:translate-x-3" : "size-4 rounded-full checked:translate-x-4",
+        small ? "size-3 rounded-full checked:translate-x-2.5" : "size-[18px] rounded-full checked:translate-x-4",
         "bg-card shadow-sm transition-transform duration-150 motion-reduce:transition-none",
       )}
     >

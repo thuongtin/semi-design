@@ -1,4 +1,4 @@
-import { split, Text } from "nsh";
+import { signal, split, Text } from "nsh";
 import { Slider as BaseSlider, type SliderProps as BaseSliderProps } from "nsh/base";
 import { cx } from "../utils";
 
@@ -11,19 +11,25 @@ export interface SliderProps extends BaseSliderProps {
 /** Semi's slider, styled with its filled primary range and circular thumb. */
 export function Slider(props: SliderProps) {
   const [own, rest] = split(props, ["label", "showValue", "format"]);
+  const inner = signal(props.defaultValue ?? 0);
+  const changed = (event: { value: number | [number, number] }) => {
+    inner.set(event.value);
+    props.onChange?.(event);
+  };
   const text = () => {
     if (!own.showValue) return null;
-    const value = props.value ?? props.defaultValue ?? 0;
+    const value = props.value ?? inner();
     return own.format ? own.format(value) : Array.isArray(value) ? `${value[0]}–${value[1]}` : String(value);
   };
   return (
     <BaseSlider
       {...rest}
+      onChange={changed}
       class={cx("gap-2", props.class)}
       trackClass="group h-6 justify-center"
       indicatorClass="h-1 rounded-full bg-muted"
-      rangeClass="rounded-full bg-primary"
-      thumbClass="size-4 rounded-full border-2 border-primary bg-card shadow-sm transition-transform hover:scale-110 active:scale-110 focus-visible:scale-110 disabled:border-border disabled:bg-muted"
+      rangeClass="rounded-full bg-primary disabled:bg-primary-disabled"
+      thumbClass="size-6 rounded-full bg-card shadow-md transition-transform hover:scale-105 active:scale-105 focus-visible:ring-2 focus-visible:ring-primary-light-active disabled:border disabled:border-border disabled:bg-disabled-fill disabled:shadow-none"
     >
       {props.children}
       {own.label || own.showValue ? (
