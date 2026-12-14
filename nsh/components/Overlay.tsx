@@ -103,6 +103,7 @@ export interface DrawerProps extends BaseSheetProps {
   title?: string;
   width?: number;
   closable?: boolean;
+  footer?: JSX.Element;
 }
 
 /** Semi's right-edge drawer surface over `nsh/base`'s native sheet behavior. */
