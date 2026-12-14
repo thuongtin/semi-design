@@ -1,4 +1,4 @@
-import { split, Text, token, View, type JSX } from "nsh";
+import { signal, split, Text, token, View, type JSX, type ViewRef } from "nsh";
 import {
   Input as BaseInput,
   NumberInput as BaseNumberInput,
@@ -105,14 +105,15 @@ export interface FieldProps extends InputProps {
 export function Field(props: FieldProps) {
   const [own, input] = split(props, ["label", "help", "error"]);
   const message = () => own.error ?? own.help;
+  const messageNode = signal<ViewRef | null>(null);
   return (
     <View class="gap-1.5">
       <Text class={cx("text-sm font-semibold text-foreground", props.disabled && "text-muted-foreground opacity-50")}>{own.label}</Text>
-      <Input {...input} invalid={!!own.error || props.invalid} accessibilityLabel={own.label} />
+      <Input {...input} invalid={!!own.error || props.invalid} accessibilityLabel={own.label} accessibilityDescribedBy={message() ? messageNode() : props.accessibilityDescribedBy} />
       <If when={message()}>
         <View class="flex-row items-center gap-1">
           {own.error ? <Icon name="error" size={12} tint={token("destructive")} /> : null}
-          <Text class={own.error ? "text-sm text-destructive" : "text-sm text-muted-foreground"}>{message()}</Text>
+          <Text ref={(node) => messageNode.set(node)} class={own.error ? "text-sm text-destructive" : "text-sm text-muted-foreground"}>{message()}</Text>
         </View>
       </If>
     </View>

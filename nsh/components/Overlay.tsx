@@ -9,6 +9,7 @@ import {
   type DialogProps as BaseDialogProps,
   type SheetProps as BaseSheetProps,
 } from "nsh/base";
+import { Button } from "./Button";
 import { Icon } from "../icons";
 import { cx } from "../utils";
 
@@ -46,15 +47,24 @@ export interface ModalProps extends BaseDialogProps {
   footer?: JSX.Element;
   width?: number;
   closable?: boolean;
+  okText?: string;
+  cancelText?: string;
+  onOk?: () => void;
 }
 
 /** Semi's centered modal dialog surface. */
 export function Modal(props: ModalProps) {
-  const [own, rest] = split(props, ["title", "description", "footer", "width", "closable"]);
+  const [own, rest] = split(props, ["title", "description", "footer", "width", "closable", "okText", "cancelText", "onOk"]);
   const close = () => {
     props.onCancel?.();
     props.onOpenChange?.({ open: false, reason: "cancel" });
   };
+  const defaultFooter = (
+    <View class="flex-row justify-end gap-2">
+      <Button type="tertiary" theme="light" onPress={close}>{own.cancelText ?? "Cancel"}</Button>
+      <Button theme="solid" onPress={() => own.onOk?.()}>{own.okText ?? "OK"}</Button>
+    </View>
+  );
   return (
     <BaseDialog
       {...rest}
@@ -83,7 +93,7 @@ export function Modal(props: ModalProps) {
           </View>
         </If>
         {props.children}
-        {own.footer}
+        {own.footer === undefined ? defaultFooter : own.footer}
       </View>
     </BaseDialog>
   );
