@@ -12,9 +12,11 @@ export interface SemiToastOptions {
   content: string;
   /** A trailing action label; pressing it dismisses the toast. */
   action?: string;
-  /** Milliseconds before automatic dismissal (5000; `Infinity` keeps it). */
+  /** Milliseconds before automatic dismissal (3000; `Infinity` keeps it). */
   duration?: number;
   closeable?: boolean;
+  /** Semi's spelling; `closeable` remains accepted for compatibility. */
+  closable?: boolean;
   onClose?: (event: { id: string }) => void;
   onAction?: (event: { id: string }) => void;
 }
@@ -70,8 +72,8 @@ function run() {
 
 function show(options: SemiToastOptions): string {
   const id = options.id ?? `semi-toast-${++count}`;
-  contents.set({ ...contents(), [id]: { closeable: true, ...options, id } });
-  manager.push(id, id, { timeout: options.duration ?? 5000 });
+  contents.set({ ...contents(), [id]: { ...options, id, closeable: options.closeable ?? options.closable ?? true } });
+  manager.push(id, id, { timeout: options.duration ?? 3000 });
   run();
   return id;
 }
@@ -197,12 +199,12 @@ export function Toaster(props: ToasterProps = {}) {
     <Overlay
       style={
         pointer
-          ? { pointerEvents: "box-none", left: 0, right: 0, bottom: 0, paddingHorizontal: 16, paddingTop: 16, paddingBottom: safeArea().bottom + 16, alignItems: "flex-end" }
+          ? { pointerEvents: "box-none", left: 0, right: 0, top: 0, paddingHorizontal: 16, paddingTop: safeArea().top + 16, paddingBottom: 16, alignItems: "center" }
           : { pointerEvents: "box-none", left: 0, right: 0, bottom: 0, paddingTop: 16, paddingBottom: safeArea().bottom + TOOLBAR, paddingLeft: safeArea().left + 12, paddingRight: safeArea().right + 12, alignItems: "center" }
       }
     >
       <ToastStack
-        placement={pointer ? "bottomRight" : "bottomCenter"}
+        placement={pointer ? "topCenter" : "bottomCenter"}
         class={cx(pointer ? "w-80 max-w-full" : "w-full max-w-md", props.class)}
         onExpandedChange={({ expanded: open }) => expanded.set(open)}
         onCancel={() => {

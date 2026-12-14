@@ -29,7 +29,7 @@ const rowClass =
   "group w-full flex-row items-center gap-2 rounded-(--radius) px-2 py-1.5 text-sm text-popover-foreground transition-colors hover:bg-accent focus:bg-accent disabled:opacity-50 data-destructive:text-destructive";
 
 function rowText(label: string, destructive?: boolean): JSX.Element {
-  return <Text class={destructive ? "flex-1 text-destructive" : "flex-1 text-inherit"}>{label}</Text>;
+  return <Text class={destructive ? "flex-1 text-destructive group-checked:font-semibold" : "flex-1 text-inherit group-checked:font-semibold"}>{label}</Text>;
 }
 
 function submenuTrigger(label: string): JSX.Element {
@@ -51,6 +51,7 @@ function submenuBack(): JSX.Element {
 }
 
 function renderItems(items: DropdownMenuItem[], select: (id: string, item: DropdownMenuItem) => void): JSX.Element {
+  const reserveIndicator = items.some((item) => item.checked !== undefined);
   return items.map((item) => {
     if (item.separator) return <BaseMenuSeparator class="my-1 h-px bg-border" />;
     if (item.children?.length) {
@@ -68,7 +69,7 @@ function renderItems(items: DropdownMenuItem[], select: (id: string, item: Dropd
         checked={item.checked}
         class={rowClass}
         indicatorClass="w-4"
-        indicator={item.checked === undefined ? undefined : <Icon name="check" size={12} tint="currentColor" class="opacity-0 group-checked:opacity-100" />}
+        indicator={reserveIndicator ? <Icon name="check" size={12} tint="currentColor" class="opacity-0 group-checked:opacity-100" /> : undefined}
         onSelect={() => select(id, item)}
       >
         {rowText(item.label ?? id, item.destructive)}
@@ -87,7 +88,7 @@ export function Dropdown(props: DropdownProps) {
   return (
     <BaseMenu
       {...rest}
-      popupClass="min-w-40 rounded-(--radius-medium) border border-border bg-popover p-1 text-popover-foreground shadow-lg"
+      popupClass="min-w-40 max-w-72 rounded-(--radius-medium) border border-border bg-popover p-1 text-popover-foreground shadow-lg"
       popupStartingClass="opacity-0 scale-95"
       popupEndingClass="opacity-0 scale-95"
     >
