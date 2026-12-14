@@ -98,7 +98,7 @@ export function Steps(props: StepsProps) {
   const horizontal = (item: StepItem, index: number) => {
     const status = () => statusOf(item, index, current(), own.status);
     const last = index === (own.items?.length ?? 0) - 1;
-    const done = index < current();
+    const done = () => index < current();
     return (
       <View class={cx("flex-row items-start", last ? "flex-none" : "flex-1")}>
         {control(
@@ -111,19 +111,19 @@ export function Steps(props: StepsProps) {
             </View>
           </View>,
         )}
-        {!last ? <View class={cx("mx-2 h-px flex-1", done ? "bg-primary" : "bg-border", size() === "small" ? "mt-3" : "mt-4")} /> : undefined}
+        {!last ? <View class={cx("mx-2 h-px flex-1", done() ? "bg-primary" : "bg-border", size() === "small" ? "mt-3" : "mt-4")} /> : undefined}
       </View>
     );
   };
   const vertical = (item: StepItem, index: number) => {
     const status = () => statusOf(item, index, current(), own.status);
     const last = index === (own.items?.length ?? 0) - 1;
-    const done = index < current();
+    const done = () => index < current();
     return (
       <View class="flex-row gap-3">
         <View class="items-center">
           <StepCircle index={index} status={status} size={size()} />
-          {!last ? <View class={cx("my-1 w-px flex-1", done ? "bg-primary" : "bg-border")} style={{ minHeight: 24 }} /> : undefined}
+          {!last ? <View class={cx("my-1 w-px flex-1", done() ? "bg-primary" : "bg-border")} style={{ minHeight: 24 }} /> : undefined}
         </View>
         <View class="pb-5 pt-1">
           {control(item, index, <StepText item={item} status={status()} size={size()} />)}
