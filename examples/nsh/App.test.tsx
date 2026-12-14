@@ -165,6 +165,8 @@ test("the carousel controls move through Semi's slides", async () => {
   await app.waitFor("Carousel slide: 2");
   await app.press("role:button[Go to slide 3]");
   await app.waitFor("Carousel slide: 3");
+  await app.press("role:button[Next slide]");
+  await app.waitFor("Carousel slide: 1");
 });
 
 test("the tree expands and selects controlled items", async () => {
