@@ -16,7 +16,7 @@ import { cx, type SemiSize } from "../utils";
 export type { DatePickerValue } from "nsh/base";
 
 const calendarItemClass =
-  "min-w-8 h-8 items-center justify-center whitespace-nowrap rounded-(--radius) px-1 text-center text-sm text-foreground transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:bg-disabled-fill disabled:text-muted-foreground data-outside:opacity-0 data-today:font-semibold data-today:text-primary selected:bg-primary selected:text-primary-foreground data-range-middle:rounded-none data-range-middle:bg-primary/10 data-range-middle:text-foreground";
+  "min-w-8 h-8 items-center justify-center whitespace-nowrap rounded-(--radius) px-1 text-center text-sm text-foreground transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:bg-disabled-fill disabled:text-muted-foreground data-outside:invisible data-today:font-semibold data-today:text-primary selected:bg-primary selected:text-primary-foreground data-range-middle:rounded-none data-range-middle:bg-primary/10 data-range-middle:text-foreground";
 
 const monthsLong = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const monthsShort = monthsLong.map((month) => month.slice(0, 3));
