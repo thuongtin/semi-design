@@ -111,6 +111,8 @@ test("tabs and pagination are controlled", async () => {
   const app = await openDemo();
   await app.press("role:tab[Spec]");
   await app.waitFor("Current tab: spec");
+  expect(app.accessibility("role:button[Previous page]")?.name).toBe("Previous page");
+  expect(app.accessibility("role:button[Next page]")?.name).toBe("Next page");
   await app.press("role:button[3]");
   expect(app.accessibility("role:button[3]")?.selected).toBe(true);
 });

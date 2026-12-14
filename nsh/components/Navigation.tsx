@@ -155,6 +155,8 @@ export function Pagination(props: BasePaginationProps) {
       {...props}
       class={cx("flex-row flex-wrap items-center gap-1", props.class)}
       visiblePages={props.visiblePages ?? 7}
+      previousAccessibilityLabel={props.previousAccessibilityLabel ?? "Previous page"}
+      nextAccessibilityLabel={props.nextAccessibilityLabel ?? "Next page"}
       itemClass="min-w-8 items-center justify-center rounded-(--radius) px-2 py-1 text-sm text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring selected:bg-primary/10 selected:font-semibold selected:text-primary disabled:opacity-40"
       renderItem={props.renderItem ?? ((item) => {
         if (item.kind === "previous") return <Icon name="chevron-left" size={14} tint="currentColor" />;
