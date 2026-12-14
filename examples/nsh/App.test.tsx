@@ -337,4 +337,6 @@ test("applies Semi light and dark background tokens", async () => {
   const dark = await open("./App.tsx", { width: 500, height: 1600, clock: {}, colorScheme: "dark" });
   expect(light.viewStyle("id:demo-root")?.backgroundColor).toBe("#ffffffff");
   expect(dark.viewStyle("id:demo-root")?.backgroundColor).toBe("#16161aff");
+  expect(light.viewStyle("role:button[Primary]")?.backgroundColor).toBe("#0064faff");
+  expect(dark.viewStyle("role:button[Primary]")?.backgroundColor).toBe("#54a9ffff");
 });
