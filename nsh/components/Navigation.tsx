@@ -23,8 +23,8 @@ export function Link(props: LinkProps) {
     <BaseLink
       {...rest}
       class={cx(
-        "self-start rounded-sm text-primary transition-colors duration-150 hover:text-primary/80 focus-visible:ring-2 focus-visible:ring-ring active:text-primary/70 disabled:opacity-50",
-        own.underline !== false && "underline",
+        "self-start rounded-sm text-sm font-semibold text-primary transition-colors duration-150 hover:text-primary/80 focus-visible:ring-2 focus-visible:ring-ring active:text-primary/70 disabled:opacity-50",
+        own.underline && "hover:underline active:underline",
         props.class,
       )}
     >
@@ -57,25 +57,37 @@ export function Breadcrumb(props: BreadcrumbProps) {
   const [own, rest] = split(props, ["routes", "activeIndex", "separator"]);
   const routes = () => own.routes ?? [];
   const activeIndex = () => own.activeIndex ?? routes().length - 1;
-  const separator = () => own.separator ?? <Icon name="chevron-right" size={11} tint="currentColor" class="text-muted-foreground" />;
+  const separator = () => own.separator ?? <Text class="text-xs text-muted-foreground">/</Text>;
   const item = (route: string | BreadcrumbRoute, index: number) => {
     const active = index === activeIndex();
     const label = routeName(route);
-    const content = active || typeof route === "string" || !route.href ? (
+    const interactive = !active && typeof route !== "string" && (route.href || route.onPress);
+    const content = interactive ? (
+      route.href ? (
+        <BaseLink
+          href={route.href}
+          onPress={route.onPress}
+          class="self-start rounded-sm text-xs text-muted-foreground transition-colors hover:text-primary active:text-primary/80 focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <Text class="text-inherit">{label}</Text>
+        </BaseLink>
+      ) : (
+        <View
+          role="button"
+          accessibilityLabel={label}
+          class="self-start rounded-sm text-xs text-muted-foreground transition-colors hover:text-primary active:text-primary/80 focus-visible:ring-2 focus-visible:ring-ring"
+          onPress={route.onPress}
+        >
+          <Text class="text-inherit">{label}</Text>
+        </View>
+      )
+    ) : (
       <Text
         accessibilityState={active ? { current: "page" } : undefined}
-        class={active ? "text-sm font-medium text-foreground" : "text-sm text-muted-foreground"}
+        class={active ? "text-xs font-semibold text-foreground" : "text-xs text-muted-foreground"}
       >
         {label}
       </Text>
-    ) : (
-      <BaseLink
-        href={route.href}
-        onPress={route.onPress}
-        class="self-start rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <Text class="text-inherit">{label}</Text>
-      </BaseLink>
     );
     return (
       <View class="flex-row items-center gap-1.5">
@@ -102,6 +114,7 @@ export function Tabs(props: TabsProps) {
   return (
     <BaseTabs
       {...rest}
+      orientation={rest.orientation ?? "horizontal"}
       class={cx(
         card ? "flex-row gap-1 rounded-(--radius-medium) bg-muted p-1" : "flex-row gap-1 border-b border-border",
         props.class,
@@ -125,8 +138,8 @@ export function Tab(props: TabProps) {
     <BaseTab
       {...rest}
       class={cx(
-        "group items-center justify-center px-3 py-2 text-sm font-medium transition-colors duration-150 motion-reduce:transition-none disabled:opacity-50",
-        card ? "rounded-(--radius) text-muted-foreground selected:text-foreground" : "text-muted-foreground hover:text-foreground selected:text-primary",
+        "group items-center justify-center rounded-sm px-3 py-2 text-sm font-normal transition-colors duration-150 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
+        card ? "rounded-(--radius) text-muted-foreground selected:font-semibold selected:text-foreground" : "text-muted-foreground hover:text-foreground selected:font-semibold selected:text-foreground",
         props.class,
       )}
     >
@@ -141,7 +154,13 @@ export function Pagination(props: BasePaginationProps) {
     <BasePagination
       {...props}
       class={cx("flex-row items-center gap-1", props.class)}
-      itemClass="min-w-8 items-center justify-center rounded-(--radius) px-2 py-1 text-sm text-foreground transition-colors hover:bg-muted selected:bg-primary selected:text-primary-foreground disabled:opacity-40"
+      visiblePages={props.visiblePages ?? 7}
+      itemClass="min-w-8 items-center justify-center rounded-(--radius) px-2 py-1 text-sm text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring selected:bg-primary/10 selected:font-semibold selected:text-primary disabled:opacity-40"
+      renderItem={props.renderItem ?? ((item) => {
+        if (item.kind === "previous") return <Icon name="chevron-left" size={14} tint="currentColor" />;
+        if (item.kind === "next") return <Icon name="chevron-right" size={14} tint="currentColor" />;
+        return <Text class="text-inherit">{item.kind === "ellipsis" ? "…" : String(item.page)}</Text>;
+      })}
     >
       {props.children}
     </BasePagination>
