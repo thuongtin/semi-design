@@ -102,20 +102,25 @@ function renderTimeSegment(segment: TimeFieldSegmentEntry): JSX.Element {
 export function TimeField(props: TimeFieldProps) {
   const [own, rest] = split(props, ["size", "invalid"]);
   return (
-    <BaseTimeField
-      {...rest}
-      class={cx(
-        "w-28 flex-row items-center self-start rounded-(--radius) border transition-colors duration-150 motion-reduce:transition-none disabled:opacity-50",
-        triggerSizes[own.size ?? "default"],
-        own.invalid
-          ? "border-destructive-light-default bg-destructive-light-default hover:border-destructive-light-hover hover:bg-destructive-light-hover focus-within:border-destructive focus-within:bg-destructive-light-default"
-          : "border-transparent bg-muted hover:bg-accent focus-within:border-primary focus-within:bg-muted",
-        props.class,
-      )}
-      segmentClass="rounded px-0.5 text-foreground focus:bg-accent"
-      separatorClass="text-muted-foreground"
-      renderSegment={props.renderSegment ?? renderTimeSegment}
-    />
+    <View class="relative self-start">
+      <BaseTimeField
+        {...rest}
+        class={cx(
+          "w-28 flex-row items-center self-start rounded-(--radius) border pr-7 transition-colors duration-150 motion-reduce:transition-none disabled:opacity-50",
+          triggerSizes[own.size ?? "default"],
+          own.invalid
+            ? "border-destructive-light-default bg-destructive-light-default hover:border-destructive-light-hover hover:bg-destructive-light-hover focus-within:border-destructive focus-within:bg-destructive-light-default"
+            : "border-transparent bg-muted hover:bg-accent focus-within:border-primary focus-within:bg-muted",
+          props.class,
+        )}
+        segmentClass="rounded px-0.5 text-foreground focus:bg-accent"
+        separatorClass="text-muted-foreground"
+        renderSegment={props.renderSegment ?? renderTimeSegment}
+      />
+      <View class="absolute bottom-0 right-2 top-0 justify-center" style={{ pointerEvents: "none" }}>
+        <Icon name="clock" size={14} tint={token("muted-foreground")} />
+      </View>
+    </View>
   );
 }
 
