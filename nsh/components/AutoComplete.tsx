@@ -1,4 +1,4 @@
-import { effect, signal, split, token, View } from "nsh";
+import { effect, signal, split, token } from "nsh";
 import {
   Combobox as BaseCombobox,
   type ComboboxProps as BaseComboboxProps,
@@ -20,9 +20,9 @@ export interface AutoCompleteProps extends Omit<BaseComboboxProps, "items" | "va
 }
 
 const sizes: Record<SemiSize, string> = {
-  small: "min-h-6 text-xs",
+  small: "min-h-6 text-sm",
   default: "min-h-8 text-sm",
-  large: "min-h-10 text-sm",
+  large: "min-h-10 text-base",
 };
 
 function itemOf(item: string | SelectItem): SelectItem {
@@ -85,23 +85,26 @@ export function AutoComplete(props: AutoCompleteProps) {
       onQueryChange={queryChanged}
       onOpenChange={openChanged}
       class={cx(
-        "w-full flex-row items-center self-start rounded-(--radius) border bg-muted transition-colors duration-150 motion-reduce:transition-none focus-within:bg-background disabled:opacity-50",
+        "w-full flex-row items-center self-start rounded-(--radius) border transition-colors duration-150 motion-reduce:transition-none disabled:opacity-50",
         sizes[own.size ?? "default"],
-        own.invalid ? "border-destructive focus-within:border-destructive" : "border-input hover:border-primary focus-within:border-primary",
+        own.invalid
+          ? "border-destructive-light-default bg-destructive-light-default hover:border-destructive-light-hover hover:bg-destructive-light-hover focus-within:border-destructive focus-within:bg-destructive-light-default"
+          : "border-transparent bg-muted hover:bg-accent focus-within:border-primary focus-within:bg-muted",
         props.class,
       )}
+      accessibilityState={{ ...props.accessibilityState, invalid: own.invalid ? true : props.accessibilityState?.invalid }}
       inputClass="flex-1 border-0 bg-transparent px-3 py-1 text-foreground"
       inputStyle={[{ placeholderColor: token("muted-foreground") }, props.inputStyle]}
       popupClass="rounded-(--radius-medium) border border-border bg-popover p-1 text-popover-foreground shadow-lg"
       popupStartingClass="opacity-0 scale-95"
       popupEndingClass="opacity-0 scale-95"
       listClass="gap-0.5"
-      itemClass="rounded-(--radius) px-2 py-1.5 text-sm text-popover-foreground transition-colors focus:bg-accent selected:bg-primary/10 selected:text-primary disabled:opacity-50"
+      itemClass="rounded-(--radius) px-2 py-1.5 text-sm text-popover-foreground transition-colors focus:bg-muted selected:font-semibold disabled:opacity-50"
       groupClass="px-2 py-1 text-xs font-medium text-muted-foreground"
       clearButtonClass="rounded-full p-1 hover:bg-muted"
       clearButton={props.clearButton ?? <Icon name="close" size={12} tint={token("muted-foreground")} />}
       clearButtonAccessibilityLabel={props.clearButtonAccessibilityLabel ?? "Clear input"}
-      triggerButton={props.triggerButton ?? <View class="px-2"><Icon name="chevron-down" size={14} tint={token("muted-foreground")} /></View>}
+      triggerButton={props.triggerButton}
     />
   );
 }
