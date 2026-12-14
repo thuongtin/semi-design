@@ -1,4 +1,4 @@
-import { platform, split, Text, token, View, type JSX } from "nsh";
+import { platform, signal, split, Text, token, View, type JSX, type ViewRef } from "nsh";
 import {
   Checkbox as BaseCheckbox,
   Radio as BaseRadio,
@@ -21,15 +21,20 @@ export interface CheckboxProps extends BaseCheckboxProps {
 export function Checkbox(props: CheckboxProps) {
   const [own, rest] = split(props, ["label", "extra"]);
   const terminal = platform.idiom === "terminal";
+  const extraNode = signal<ViewRef | null>(null);
   return (
     <BaseCheckbox
       {...rest}
       accessibilityLabel={own.label ?? props.accessibilityLabel}
+      accessibilityDescribedBy={own.extra ? extraNode() : props.accessibilityDescribedBy}
       class={cx("group flex-row items-center gap-2 self-start disabled:opacity-50", props.class)}
       indicatorClass="size-4 items-center justify-center rounded-[3px] border border-text-3 bg-transparent transition-colors duration-150 hover:border-primary hover:bg-muted checked:border-primary checked:bg-primary checked:hover:border-primary-hover checked:hover:bg-primary-hover indeterminate:border-primary indeterminate:bg-primary indeterminate:hover:border-primary-hover indeterminate:hover:bg-primary-hover disabled:border-border disabled:bg-disabled-fill checked:disabled:border-primary-disabled checked:disabled:bg-primary-disabled indeterminate:disabled:border-primary-disabled indeterminate:disabled:bg-primary-disabled"
       indicator={
-        terminal || (!props.checked && !props.indeterminate) ? undefined : (
-          <Icon name={props.indeterminate ? "minus" : "check"} size={12} tint={token("primary-foreground")} />
+        terminal ? undefined : (
+          <View class="relative size-3 items-center justify-center">
+            <Icon name="check" size={12} tint={token("primary-foreground")} class="absolute opacity-0 group-checked:opacity-100 group-indeterminate:opacity-0" />
+            <Icon name="minus" size={12} tint={token("primary-foreground")} class="absolute opacity-0 group-indeterminate:opacity-100" />
+          </View>
         )
       }
     >
@@ -38,7 +43,7 @@ export function Checkbox(props: CheckboxProps) {
           <Text class="text-sm text-foreground">{own.label ?? props.children}</Text>
         </If>
         <If when={own.extra}>
-          <Text class="text-sm text-muted-foreground">{own.extra}</Text>
+          <Text ref={(node) => extraNode.set(node)} class="text-sm text-muted-foreground">{own.extra}</Text>
         </If>
       </View>
     </BaseCheckbox>
@@ -54,8 +59,9 @@ export interface RadioProps extends BaseRadioProps {
 export function Radio(props: RadioProps) {
   const [own, rest] = split(props, ["label", "extra"]);
   const terminal = platform.idiom === "terminal";
+  const extraNode = signal<ViewRef | null>(null);
   return (
-    <BaseRadio {...rest} accessibilityLabel={own.label ?? props.accessibilityLabel} class={cx("group flex-row items-center gap-2 self-start disabled:opacity-50", props.class)}>
+    <BaseRadio {...rest} accessibilityLabel={own.label ?? props.accessibilityLabel} accessibilityDescribedBy={own.extra ? extraNode() : props.accessibilityDescribedBy} class={cx("group flex-row items-center gap-2 self-start disabled:opacity-50", props.class)}>
       {!terminal && (
         <View class="size-4 items-center justify-center rounded-full border border-text-3 bg-transparent transition-colors duration-150 group-hover:border-primary group-hover:bg-muted group-checked:border-primary group-checked:bg-primary group-disabled:border-border group-disabled:bg-disabled-fill group-checked:group-disabled:border-primary-disabled group-checked:group-disabled:bg-primary-disabled">
           <View class="size-2 rounded-full bg-transparent group-checked:bg-primary-foreground" />
@@ -66,7 +72,7 @@ export function Radio(props: RadioProps) {
           <Text class="text-sm text-foreground">{own.label ?? props.children}</Text>
         </If>
         <If when={own.extra}>
-          <Text class="text-sm text-muted-foreground">{own.extra}</Text>
+          <Text ref={(node) => extraNode.set(node)} class="text-sm text-muted-foreground">{own.extra}</Text>
         </If>
       </View>
     </BaseRadio>
